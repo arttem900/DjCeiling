@@ -490,16 +490,15 @@ summary:focus-visible {
   position: relative;
   min-height: auto;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   overflow: hidden;
   background: var(--canvas);
-  border-bottom: 3px solid var(--accent-cta);
-  padding: 28px 0;
+  padding: 28px 0 0;
 }
 
 @media (min-width: 1021px) {
   .hero-section {
-    padding: 36px 0 32px;
+    padding: 40px 0 0;
   }
 }
 
@@ -590,7 +589,7 @@ summary:focus-visible {
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  padding: 8px 0;
+  padding: 0;
 }
 
 .hero-region {
@@ -788,8 +787,8 @@ summary:focus-visible {
 .hero-portrait-card {
   position: relative;
   width: 100%;
-  min-height: 490px;
-  padding-bottom: 12px;
+  min-height: 430px;
+  padding-bottom: 0;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -805,7 +804,7 @@ summary:focus-visible {
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: 510px;
+  max-height: 450px;
   object-fit: contain;
   object-position: bottom center;
   transform-origin: bottom center;
@@ -816,7 +815,7 @@ summary:focus-visible {
 .hero-portrait-caption {
   position: absolute;
   left: 50%;
-  bottom: 12px;
+  bottom: 0;
   transform: translateX(-50%);
   width: min(320px, calc(100% - 24px));
   padding: 12px 18px;
@@ -843,6 +842,22 @@ summary:focus-visible {
   color: rgba(255, 255, 255, 0.85);
 }
 
+/* Изумрудная линия внутри нижней зоны баннера с рассеиванием на 10% от краёв */
+.hero-accent-line {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 3px;
+  margin: 28px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(31, 111, 84, 0) 0%,
+    var(--accent-cta) 10%,
+    var(--accent-cta) 90%,
+    rgba(31, 111, 84, 0) 100%
+  );
+}
+
 /* ==========================================================================
    2A. АДАПТАЦИЯ БАННЕРА 1020px → 320px:
        текст всегда слева, полное фото мастера справа вровень с текстом
@@ -851,7 +866,11 @@ summary:focus-visible {
 @media (max-width: 1020px) {
   .hero-section {
     min-height: auto;
-    padding: 28px 0;
+    padding: 30px 0 0;
+  }
+
+  .hero-accent-line {
+    margin: 22px 0;
   }
 
   .hero-grid {
@@ -929,10 +948,10 @@ summary:focus-visible {
     position: absolute;
     top: 0;
     right: 0;
-    bottom: 8px;
+    bottom: 0;
     left: 0;
     width: 100%;
-    height: calc(100% - 8px);
+    height: 100%;
     max-width: 100%;
     max-height: none;
     object-fit: contain;
@@ -942,7 +961,7 @@ summary:focus-visible {
 
   .hero-portrait-caption {
     z-index: 2;
-    bottom: 8px;
+    bottom: 0;
     width: min(260px, calc(100% - 12px));
     padding: 9px 12px;
   }
@@ -958,7 +977,11 @@ summary:focus-visible {
 
 @media (max-width: 770px) {
   .hero-section {
-    padding: clamp(28px, calc(12.36px + 4.89vw), 50px) 0;
+    padding: clamp(28px, calc(12.36px + 4.89vw), 50px) 0 0;
+  }
+
+  .hero-accent-line {
+    margin: clamp(16px, calc(8.89px + 2.22vw), 26px) 0;
   }
 }
 
@@ -994,8 +1017,8 @@ summary:focus-visible {
   }
 
   .hero-portrait-img {
-    bottom: 6px;
-    height: calc(100% - 6px);
+    bottom: 0;
+    height: 100%;
   }
 
   .hero-metrics {
@@ -1055,7 +1078,7 @@ summary:focus-visible {
   }
 
   .hero-portrait-caption {
-    bottom: 6px;
+    bottom: 0;
     width: min(210px, calc(100% - 8px));
     padding: 7px 9px;
   }
@@ -1151,12 +1174,12 @@ summary:focus-visible {
   }
 
   .hero-portrait-img {
-    bottom: 4px;
-    height: calc(100% - 4px);
+    bottom: 0;
+    height: 100%;
   }
 
   .hero-portrait-caption {
-    bottom: 4px;
+    bottom: 0;
     width: calc(100% - 6px);
     max-width: 170px;
     padding: 5px 6px;
@@ -1207,10 +1230,18 @@ summary:focus-visible {
   border-bottom: 1px solid var(--border);
 }
 
+#ceiling-types.section-canvas {
+  padding-top: 32px;
+}
+
 @media (min-width: 640px) {
   .section-white,
   .section-canvas {
     padding: 68px 0;
+  }
+
+  #ceiling-types.section-canvas {
+    padding-top: 48px;
   }
 }
 
@@ -1221,7 +1252,7 @@ summary:focus-visible {
   }
 
   #ceiling-types.section-canvas {
-    padding-top: 72px;
+    padding-top: 56px;
   }
 }
 

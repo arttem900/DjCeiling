@@ -1,81 +1,9 @@
 @charset "UTF-8";
 
 /* ==========================================================================
-   Горизонт — Чистый CSS3 без JavaScript
-   Архитектурная палитра, типографика, параллакс, слайдер, калькулятор, модалки
+   Горизонт — Архитектурная палитра, типографика, параллакс, слайдер, калькулятор, модалки
+   Шрифты Golos Text, Manrope и JetBrains Mono подключаются через Google Fonts в base.html
    ========================================================================== */
-
-@font-face {
-  font-family: "Golos Text";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("../fonts/golos-text-cyrillic-ext.woff2") format("woff2");
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-
-@font-face {
-  font-family: "Golos Text";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("../fonts/golos-text-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
-@font-face {
-  font-family: "Golos Text";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("../fonts/golos-text-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "Golos Text";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("../fonts/golos-text-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Manrope";
-  font-style: normal;
-  font-weight: 500 800;
-  font-display: swap;
-  src: url("../fonts/manrope-cyrillic-ext.woff2") format("woff2");
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-
-@font-face {
-  font-family: "Manrope";
-  font-style: normal;
-  font-weight: 500 800;
-  font-display: swap;
-  src: url("../fonts/manrope-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
-@font-face {
-  font-family: "Manrope";
-  font-style: normal;
-  font-weight: 500 800;
-  font-display: swap;
-  src: url("../fonts/manrope-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "Manrope";
-  font-style: normal;
-  font-weight: 500 800;
-  font-display: swap;
-  src: url("../fonts/manrope-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 
 :root {
   --font-display: "Manrope", system-ui, -apple-system, sans-serif;
@@ -178,6 +106,13 @@ img {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 h1,
@@ -744,8 +679,10 @@ summary:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  height: 52px;
-  padding: 0 28px;
+  min-height: 52px;
+  height: auto;
+  max-width: 100%;
+  padding: 12px 24px;
   border-radius: var(--radius-sm);
   border: none;
   background: var(--accent-cta);
@@ -753,8 +690,10 @@ summary:focus-visible {
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 600;
+  line-height: 1.25;
   letter-spacing: -0.01em;
-  white-space: nowrap;
+  text-align: center;
+  white-space: normal;
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(31, 111, 84, 0.24);
   transition: background-color 0.15s ease, transform 0.15s ease;
@@ -780,17 +719,26 @@ summary:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 52px;
-  padding: 0 24px;
+  min-height: 52px;
+  height: auto;
+  max-width: 100%;
+  padding: 12px 22px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--ink);
+  font-family: var(--font-display);
   font-size: 15px;
   font-weight: 500;
-  white-space: nowrap;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-secondary svg {
+  flex-shrink: 0;
 }
 
 .btn-secondary:hover {
@@ -1729,7 +1677,9 @@ summary:focus-visible {
 
 .scoreboard-btn-outline {
   width: 100%;
-  height: 44px;
+  min-height: 44px;
+  height: auto;
+  padding: 10px 18px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1737,8 +1687,12 @@ summary:focus-visible {
   border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.24);
   color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-display);
   font-size: 13.5px;
   font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
@@ -2073,14 +2027,18 @@ summary:focus-visible {
 .messenger-link-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  height: 40px;
-  padding: 0 16px;
+  min-height: 40px;
+  height: auto;
+  padding: 8px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--surface);
   font-size: 14px;
   font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
   color: var(--ink);
   transition: border-color 0.15s ease;
 }
@@ -2088,6 +2046,7 @@ summary:focus-visible {
 .messenger-link-btn svg {
   width: 16px;
   height: 16px;
+  flex-shrink: 0;
 }
 
 .messenger-link-btn--wa svg { color: #128c7e; }
@@ -2383,17 +2342,22 @@ summary:focus-visible {
 }
 
 .geo-tool-btn {
-  height: 34px;
-  padding: 0 12px;
+  min-height: 34px;
+  height: auto;
+  padding: 6px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--canvas);
   color: var(--ink);
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
@@ -2410,14 +2374,22 @@ summary:focus-visible {
 }
 
 .geo-action-btn {
-  height: 34px;
-  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  height: auto;
+  padding: 6px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--ink-muted);
+  font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
@@ -2579,14 +2551,21 @@ summary:focus-visible {
 
 .geo-popup-btn {
   flex: 1;
-  height: 30px;
-  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  height: auto;
+  padding: 5px 10px;
   border-radius: 6px;
   border: 1px solid var(--accent-cta);
   background: var(--accent-cta);
   color: #ffffff;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
   cursor: pointer;
 }
 
@@ -2642,14 +2621,18 @@ summary:focus-visible {
 .footer-phone-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  height: 40px;
-  padding: 0 16px;
+  min-height: 40px;
+  height: auto;
+  padding: 8px 16px;
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
   font-size: 14px;
   font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
   transition: background-color 0.15s ease;
 }
 
@@ -2661,24 +2644,30 @@ summary:focus-visible {
   width: 15px;
   height: 15px;
   color: var(--accent-bright);
+  flex-shrink: 0;
 }
 
 .footer-social-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  height: 40px;
-  padding: 0 14px;
+  min-height: 40px;
+  height: auto;
+  padding: 8px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: rgba(255, 255, 255, 0.9);
   font-size: 13.5px;
+  line-height: 1.25;
+  text-align: center;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .footer-social-btn svg {
   width: 16px;
   height: 16px;
+  flex-shrink: 0;
 }
 
 .footer-social-btn--wa svg { color: #25d366; }
@@ -2829,14 +2818,17 @@ summary:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 9px;
-  height: 48px;
-  padding: 0 16px;
+  min-height: 48px;
+  height: auto;
+  padding: 10px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--canvas);
   color: var(--ink);
   font-size: 14.5px;
   font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
   transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
 }
 
@@ -2889,6 +2881,13 @@ summary:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.modal-form .btn-primary {
+  width: 100%;
+  min-height: 46px;
+  height: auto;
+  padding: 11px 18px;
 }
 
 .modal-form-status {
@@ -3245,8 +3244,9 @@ summary:focus-visible {
 
 .comparison-summary-cta {
   flex-shrink: 0;
-  height: 48px;
-  padding: 0 24px;
+  min-height: 48px;
+  height: auto;
+  padding: 11px 24px;
   box-shadow: none;
 }
 
@@ -3347,14 +3347,20 @@ summary:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 44px;
-  padding: 0 18px;
+  width: 100%;
+  min-height: 44px;
+  height: auto;
+  padding: 10px 18px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--ink);
+  font-family: var(--font-display);
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
   transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -3430,6 +3436,9 @@ summary:focus-visible {
 
 .audit-btn-wa {
   width: 100%;
+  min-height: 48px;
+  height: auto;
+  padding: 11px 18px;
   background: var(--accent-cta);
   color: #ffffff;
   box-shadow: none;
@@ -3440,7 +3449,9 @@ summary:focus-visible {
 }
 
 .audit-btn-tg {
-  height: 48px;
+  min-height: 48px;
+  height: auto;
+  padding: 11px 18px;
 }
 
 @media (max-width: 359px) {
@@ -3995,15 +4006,25 @@ summary:focus-visible {
   justify-content: center;
   gap: 10px;
   min-height: 48px;
-  padding: 0 16px;
+  height: auto;
+  padding: 10px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--canvas);
   color: var(--ink);
   font-size: 17px;
   font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
   text-decoration: none;
   transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.contacts-phone-link svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-text);
+  flex-shrink: 0;
 }
 
 .contacts-phone-link:hover {

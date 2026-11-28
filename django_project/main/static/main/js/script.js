@@ -1956,7 +1956,7 @@ function initContactsModal() {
     }
     if (expandBtn) {
       expandBtn.setAttribute('aria-expanded', String(isMapExpanded));
-      expandBtn.textContent = isMapExpanded ? '🔽 Свернуть карту' : '🔍 Увеличить карту';
+      expandBtn.textContent = isMapExpanded ? 'Свернуть карту' : 'Увеличить карту';
     }
   };
 

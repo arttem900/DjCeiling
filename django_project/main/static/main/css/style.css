@@ -830,7 +830,7 @@ summary:focus-visible {
 
 /* ==========================================================================
    2A. АДАПТАЦИЯ БАННЕРА 1020px → 320px:
-       текст всегда слева, мастер справа (лицо и корпус видны на 1-м экране)
+       текст всегда слева, полное фото мастера справа вровень с текстом
    ========================================================================== */
 
 @media (max-width: 1020px) {
@@ -842,7 +842,7 @@ summary:focus-visible {
   .hero-grid {
     grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
     gap: 20px;
-    align-items: end;
+    align-items: stretch;
   }
 
   .hero-content {
@@ -901,23 +901,26 @@ summary:focus-visible {
 
   .hero-portrait-card {
     min-height: 0;
-    height: clamp(340px, 50vw, 480px);
-    align-items: flex-start;
-    overflow: hidden;
+    height: auto;
+    align-self: stretch;
+    align-items: flex-end;
+    overflow: visible;
   }
 
   .hero-portrait-img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
+    max-width: 100%;
     max-height: none;
-    object-fit: cover;
-    object-position: top center;
-    transform-origin: top center;
-    -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+    object-fit: contain;
+    object-position: bottom center;
+    transform-origin: bottom center;
   }
 
   .hero-portrait-caption {
+    z-index: 2;
     bottom: 8px;
     width: min(260px, calc(100% - 12px));
     padding: 9px 12px;
@@ -941,7 +944,7 @@ summary:focus-visible {
   .hero-grid {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
     gap: 12px 12px;
-    align-items: end;
+    align-items: stretch;
   }
 
   /* Раскладываем контент так, чтобы текст был слева от мастера, а цифры — компактной строкой во всю ширину внизу 1-го экрана */
@@ -959,8 +962,9 @@ summary:focus-visible {
   .hero-portrait-card {
     grid-column: 2;
     grid-row: 1;
-    align-self: end;
-    height: clamp(260px, 50vw, 350px);
+    align-self: stretch;
+    min-height: 0;
+    height: auto;
   }
 
   .hero-metrics {
@@ -1040,7 +1044,7 @@ summary:focus-visible {
   .hero-grid {
     grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
     gap: 10px 6px;
-    align-items: end;
+    align-items: stretch;
   }
 
   .hero-region {
@@ -1102,20 +1106,13 @@ summary:focus-visible {
   }
 
   .hero-portrait-card {
-    height: clamp(225px, 58vw, 310px);
-    width: calc(100% + 10px);
-    margin-right: -10px;
-  }
-
-  .hero-portrait-img {
-    object-position: 50% 0%;
-    -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+    width: calc(100% + 6px);
+    margin-right: -6px;
   }
 
   .hero-portrait-caption {
     bottom: 4px;
-    width: calc(100% - 8px);
+    width: calc(100% - 6px);
     max-width: 170px;
     padding: 5px 6px;
     border-radius: 8px;

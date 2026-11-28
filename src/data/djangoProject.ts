@@ -21,6 +21,7 @@ import mainMigrationsInitPy from '/django_project/main/migrations/__init__.py?ra
 import mainMigration0001Py from '/django_project/main/migrations/0001_initial.py?raw';
 import mainMigration0002Py from '/django_project/main/migrations/0002_siteimage.py?raw';
 import mainMigration0003Py from '/django_project/main/migrations/0003_seed_site_images.py?raw';
+import mainMigration0004Py from '/django_project/main/migrations/0004_update_hero_master_png.py?raw';
 import mainBaseHtml from '/django_project/main/templates/main/base.html?raw';
 import mainSuccessModalHtml from '/django_project/main/templates/main/success_modal/success_modal.html?raw';
 import mainStyleCss from '/django_project/main/static/main/css/style.css?raw';
@@ -34,7 +35,7 @@ import markerIcon2xPngUrl from '/django_project/main/static/main/vendor/images/m
 import markerShadowPngUrl from '/django_project/main/static/main/vendor/images/marker-shadow.png?url';
 
 import mediaHeroBannerUrl from '/django_project/media/banner/hero_banner.jpg?url';
-import mediaHeroMasterUrl from '/django_project/media/master/hero_master.jpg?url';
+import mediaHeroMasterUrl from '/django_project/media/master/hero_master.png?url';
 import mediaCeilingMatteUrl from '/django_project/media/ceiling_types/ceiling_matte.jpg?url';
 import mediaCeilingGlossUrl from '/django_project/media/ceiling_types/ceiling_gloss.jpg?url';
 import mediaCeilingSatinUrl from '/django_project/media/ceiling_types/ceiling_satin.jpg?url';
@@ -60,7 +61,7 @@ export const LEAFLET_IMAGE_URLS: Record<string, string> = {
 };
 export const MEDIA_IMAGE_URLS: Record<string, string> = {
   'banner/hero_banner.jpg': mediaHeroBannerUrl,
-  'master/hero_master.jpg': mediaHeroMasterUrl,
+  'master/hero_master.png': mediaHeroMasterUrl,
   'ceiling_types/ceiling_matte.jpg': mediaCeilingMatteUrl,
   'ceiling_types/ceiling_gloss.jpg': mediaCeilingGlossUrl,
   'ceiling_types/ceiling_satin.jpg': mediaCeilingSatinUrl,
@@ -212,6 +213,15 @@ export const DJANGO_FILES: ProjectFile[] = [
     role: 'Миграция данных: автоматически заполняет таблицу SiteImage записями баннера, исполнителя, видов потолков и работ.',
     group: 'main',
     content: mainMigration0003Py,
+  },
+  {
+    path: 'main/migrations/0004_update_hero_master_png.py',
+    name: '0004_update_hero_master_png.py',
+    language: 'python',
+    languageLabel: 'Python',
+    role: 'Миграция данных: обновляет запись SiteImage(key="hero_master") на PNG-версию с прозрачным фоном.',
+    group: 'main',
+    content: mainMigration0004Py,
   },
   {
     path: 'main/models.py',
@@ -370,15 +380,15 @@ export const DJANGO_FILES: ProjectFile[] = [
     byteSize: 806656,
   },
   {
-    path: 'media/master/hero_master.jpg',
-    name: 'hero_master.jpg',
+    path: 'media/master/hero_master.png',
+    name: 'hero_master.png',
     language: 'image',
-    languageLabel: 'JPEG',
-    role: 'Фото исполнителя (Алексей Соколов с лазерным дальномером), запись SiteImage(key="hero_master").',
+    languageLabel: 'PNG',
+    role: 'Фото исполнителя с прозрачным фоном (только человек), запись SiteImage(key="hero_master").',
     group: 'media',
     content: '',
     imageUrl: mediaHeroMasterUrl,
-    byteSize: 651928,
+    byteSize: 553929,
   },
   {
     path: 'media/ceiling_types/ceiling_matte.jpg',
@@ -593,7 +603,8 @@ export const ASCII_PROJECT_TREE = `django_project/
 │   │   ├── __init__.py
 │   │   ├── 0001_initial.py
 │   │   ├── 0002_siteimage.py
-│   │   └── 0003_seed_site_images.py
+│   │   ├── 0003_seed_site_images.py
+│   │   └── 0004_update_hero_master_png.py
 │   ├── static/
 │   │   └── main/
 │   │       ├── css/
@@ -632,7 +643,7 @@ export const ASCII_PROJECT_TREE = `django_project/
 │   │   ├── ceiling_satin.jpg
 │   │   └── ceiling_two_level.jpg
 │   ├── master/
-│   │   └── hero_master.jpg
+│   │   └── hero_master.png
 │   └── works/
 │       ├── work_descor_studio.jpg
 │       ├── work_floating_bedroom.jpg

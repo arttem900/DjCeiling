@@ -12,13 +12,13 @@ INITIAL_SITE_IMAGES = [
         'alt_text': 'Современная гостиная с теневым натяжным потолком и магнитным треком',
         'sort_order': 1,
     },
-    # 2. Фото исполнителя
+    # 2. Фото исполнителя (PNG с прозрачным фоном)
     {
         'key': 'hero_master',
         'title': 'Алексей Соколов — мастер-технолог',
         'category': 'master',
-        'image': 'master/hero_master.jpg',
-        'image_name': 'hero_master.jpg',
+        'image': 'master/hero_master.png',
+        'image_name': 'hero_master.png',
         'alt_text': 'Алексей Соколов — мастер по монтажу натяжных потолков с лазерным дальномером',
         'sort_order': 1,
     },

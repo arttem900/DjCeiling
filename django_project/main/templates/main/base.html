@@ -24,7 +24,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="{% static 'main/vendor/leaflet.css' %}" />
-    <link rel="stylesheet" href="{% static 'main/css/style.css' %}?v=3" />
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}?v=4" />
   </head>
   <body>
     <!-- Чекбокс мобильного меню без JavaScript -->
@@ -255,7 +255,7 @@
             <!-- Правая часть: фото мастера -->
             <div class="hero-portrait-card">
               <img
-                src="{% if site_images.hero_master %}{{ site_images.hero_master.image.url }}{% else %}{{ MEDIA_URL }}master/hero_master.jpg{% endif %}"
+                src="{% if site_images.hero_master %}{{ site_images.hero_master.image.url }}{% else %}{{ MEDIA_URL }}master/hero_master.png{% endif %}"
                 alt="Алексей Соколов — мастер по монтажу натяжных потолков с лазерным дальномером"
                 referrerpolicy="no-referrer"
                 class="hero-portrait-img"

@@ -913,6 +913,11 @@ function initCeilingCalculator() {
   const submitBtn = /** @type {HTMLButtonElement | null} */ (
     document.getElementById('calc-submit-btn')
   );
+  const liveAreaEl = document.getElementById('calc-live-area');
+  const liveTotalEl = document.getElementById('calc-live-total');
+  const liveJumpBtn = /** @type {HTMLButtonElement | null} */ (
+    document.getElementById('calc-live-jump-btn')
+  );
 
   if (
     !materialEl ||
@@ -993,14 +998,27 @@ function initCeilingCalculator() {
     }
   };
 
+  // Мгновенно обновляет компактную мобильную плашку с текущей ориентировочной ценой
+  const syncMobileLiveBar = (state) => {
+    const estimate = calculateCeilingEstimate(state);
+    if (liveAreaEl) {
+      liveAreaEl.textContent = `${state.area} м²`;
+    }
+    if (liveTotalEl) {
+      liveTotalEl.textContent = formatRubles(estimate.total);
+    }
+  };
+
   let lastCalculatedState = readState();
   syncAreaSliderUI();
   applyScoreboardEstimate(lastCalculatedState, false);
+  syncMobileLiveBar(lastCalculatedState);
 
-  // Обновляет статус табло при изменении параметров без пересчёта цены
+  // Обновляет статус табло и мобильную живую цену при изменении параметров
   const handleParametersChanged = () => {
     const currentState = readState();
     const isDirty = !isSameState(currentState, lastCalculatedState);
+    syncMobileLiveBar(currentState);
 
     if (statusEl) {
       statusEl.textContent = isDirty
@@ -1041,7 +1059,21 @@ function initCeilingCalculator() {
     const nextState = readState();
     lastCalculatedState = nextState;
     applyScoreboardEstimate(nextState, true);
+    syncMobileLiveBar(nextState);
   });
+
+  // Кнопка «К смете» в мобильной плашке сразу применяет расчёт и плавно прокручивает к табло
+  if (liveJumpBtn) {
+    liveJumpBtn.addEventListener('click', () => {
+      const nextState = readState();
+      lastCalculatedState = nextState;
+      applyScoreboardEstimate(nextState, true);
+      syncMobileLiveBar(nextState);
+      if (scoreboardEl) {
+        scoreboardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  }
 }
 
 /**
@@ -1101,20 +1133,85 @@ function initGeographyMap() {
     window.getComputedStyle(document.documentElement).getPropertyValue('--accent-cta').trim() ||
     '#1f6f54';
 
+  const isTouchDevice =
+    window.matchMedia('(pointer: coarse)').matches ||
+    (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
+  const touchGuardBtn = /** @type {HTMLButtonElement | null} */ (
+    document.getElementById('geo-touch-guard')
+  );
+  const touchLockBtn = /** @type {HTMLButtonElement | null} */ (
+    document.getElementById('geo-touch-lock-btn')
+  );
+  const mapWrapEl = section.querySelector('.geo-map-frame-wrap');
+
   const map = L.map(mapEl, {
     center: [55.7558, 37.6173],
     zoom: 10,
-    scrollWheelZoom: true,
+    scrollWheelZoom: !isTouchDevice,
+    dragging: !isTouchDevice,
   });
 
-  // Блокируем прокрутку основной страницы при скролле колёсиком/тачпадом внутри карты
-  mapEl.addEventListener(
-    'wheel',
-    (event) => {
-      event.preventDefault();
-    },
-    { passive: false },
-  );
+  // На сенсорных экранах защищаем вертикальную прокрутку страницы от «залипания» в карте
+  if (isTouchDevice && touchGuardBtn) {
+    touchGuardBtn.hidden = false;
+
+    const unlockTouchMap = () => {
+      map.dragging.enable();
+      touchGuardBtn.hidden = true;
+      if (touchLockBtn) {
+        touchLockBtn.hidden = false;
+      }
+    };
+
+    const lockTouchMap = () => {
+      map.dragging.disable();
+      touchGuardBtn.hidden = false;
+      if (touchLockBtn) {
+        touchLockBtn.hidden = true;
+      }
+    };
+
+    touchGuardBtn.addEventListener('click', unlockTouchMap);
+    if (touchLockBtn) {
+      touchLockBtn.addEventListener('click', lockTouchMap);
+    }
+
+    // При переключении инструментов карты сразу разрешаем управление картой
+    modeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.getAttribute('data-geo-mode') !== 'view') {
+          unlockTouchMap();
+        }
+      });
+    });
+
+    // При касании вне блока карты снова возвращаем защиту прокрутки страницы
+    document.addEventListener(
+      'touchstart',
+      (event) => {
+        if (
+          mapWrapEl &&
+          event.target instanceof Node &&
+          !mapWrapEl.contains(event.target) &&
+          touchGuardBtn.hidden
+        ) {
+          lockTouchMap();
+        }
+      },
+      { passive: true },
+    );
+  }
+
+  // На десктопе блокируем прокрутку основной страницы при зуме колёсиком внутри карты
+  if (!isTouchDevice) {
+    mapEl.addEventListener(
+      'wheel',
+      (event) => {
+        event.preventDefault();
+      },
+      { passive: false },
+    );
+  }
 
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap',

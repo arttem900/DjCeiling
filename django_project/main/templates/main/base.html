@@ -1,0 +1,2323 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Горизонт — Монтаж натяжных потолков за 1 день без пыли</title>
+    <meta
+      name="description"
+      content="Монтаж натяжных потолков под ключ за 1 день без пыли: теневые EuroKRAAB, парящие, световые линии, трековые системы. Онлайн-калькулятор и бесплатный замер."
+    />
+    <meta property="og:title" content="Горизонт — Монтаж натяжных потолков" />
+    <meta
+      property="og:description"
+      content="Идеально ровные натяжные потолки за 1 день без пыли и переплат. Онлайн-расчёт стоимости и бесплатный выезд на замер."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'main/vendor/leaflet.css' %}" />
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}?v=2" />
+  </head>
+  <body>
+    <!-- Чекбокс мобильного меню без JavaScript -->
+    <input
+      type="checkbox"
+      id="mobile-nav-toggle"
+      class="sr-only"
+      aria-hidden="true"
+    />
+
+    <!-- ================================================================
+         1. HEADER (Шапка сайта)
+         ================================================================ -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <!-- Левая часть: логотип + дескриптор -->
+        <a href="#hero" class="brand-lockup">
+          <svg class="brand-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="5" width="24" height="2.5" rx="1.25" fill="currentColor" />
+            <path d="M5 11.5H23" stroke="#1F6F54" stroke-width="2.2" stroke-linecap="round" />
+            <path
+              d="M3 22.5L9.5 15.5H18.5L25 22.5"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Горизонт</span>
+            <span class="brand-descriptor">Монтаж натяжных потолков</span>
+          </span>
+        </a>
+
+        <!-- Центральная часть: якорная навигация -->
+        <nav class="desktop-nav" aria-label="Основная навигация">
+          <a href="#works" class="nav-link">Работы</a>
+          <a href="#calculator" class="nav-link">Калькулятор</a>
+          <a href="#pricing" class="nav-link">Ценообразование</a>
+          <a href="#geography" class="nav-link">География</a>
+          <a href="#contacts" class="nav-link" data-contacts-modal-trigger>Контакты</a>
+        </nav>
+
+        <!-- Правая часть: мессенджеры + кликабельный номер -->
+        <div class="header-actions">
+          <div class="messenger-group">
+            <a
+              href="https://wa.me/79264801920?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%20%D0%BD%D0%B0%D1%82%D1%8F%D0%B6%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%BE%D1%82%D0%BE%D0%BB%D0%BE%D0%BA."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="icon-btn icon-btn--wa"
+              aria-label="Написать в WhatsApp"
+              title="Написать в WhatsApp"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.89-9.91 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://t.me/gorizont_potolki"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="icon-btn icon-btn--tg"
+              aria-label="Написать в Telegram"
+              title="Написать в Telegram"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M21.93 3.47a1.15 1.15 0 0 0-1.18-.2L2.49 10.32a1.12 1.12 0 0 0 .06 2.11l4.46 1.44 1.72 5.38c.15.46.72.64 1.11.35l2.63-2.02 4.62 3.4c.44.32 1.07.09 1.19-.44l3.84-16.1a1.14 1.14 0 0 0-.19-.97ZM9.74 17.56l-.98-3.07 8.43-6.64-6.37 7.64a.6.6 0 0 0-.13.28l-.95 1.79Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <a href="tel:+79264801920" class="header-phone tabular">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+            <span>+7 (926) 480-19-20</span>
+          </a>
+
+          <label
+            for="mobile-nav-toggle"
+            class="mobile-menu-btn"
+            aria-label="Открыть или закрыть меню"
+          >
+            <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+            <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </label>
+        </div>
+      </div>
+
+      <!-- Выпадающее мобильное меню на чистом CSS -->
+      <div class="mobile-drawer">
+        <p class="mobile-drawer-meta">
+          Монтаж натяжных потолков · Москва и Московская область
+        </p>
+        <nav class="mobile-nav-list" aria-label="Мобильная навигация">
+          <a href="#works" class="mobile-nav-link">Работы</a>
+          <a href="#calculator" class="mobile-nav-link">Калькулятор</a>
+          <a href="#pricing" class="mobile-nav-link">Ценообразование</a>
+          <a href="#geography" class="mobile-nav-link">География</a>
+          <a href="#contacts" class="mobile-nav-link" data-contacts-modal-trigger>Контакты</a>
+        </nav>
+        <a href="tel:+79264801920" class="mobile-phone-cta tabular">
+          +7 (926) 480-19-20
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================================================================
+           2. ГЛАВНЫЙ БАННЕР (Hero-секция, 100vh + параллакс)
+           ================================================================ -->
+      <section id="hero" class="hero-section">
+        <!-- Временное фоновое изображение баннера для параллакс-анимации -->
+        <div class="hero-bg-media" aria-hidden="true">
+          <img
+            src="{% if site_images.hero_banner %}{{ site_images.hero_banner.image.url }}{% else %}{{ MEDIA_URL }}banner/hero_banner.jpg{% endif %}"
+            alt=""
+            referrerpolicy="no-referrer"
+            class="hero-bg-img"
+          />
+        </div>
+        <div class="hero-bg-scrim" aria-hidden="true"></div>
+        <div class="hero-bg-grid" aria-hidden="true"></div>
+        <div class="hero-bg-glow" aria-hidden="true"></div>
+
+        <div class="container">
+          <div class="hero-grid">
+            <!-- Левая часть -->
+            <div class="hero-content">
+              <div>
+                <p class="hero-region">
+                  Москва и Московская область · Ежедневно с 09:00 до 21:00
+                </p>
+
+                <h1 class="hero-title">
+                  Натяжные потолки в Москве и МО
+                </h1>
+
+                <p class="hero-subtitle">
+                  Монтирую теневые EuroKRAAB, парящие потолки, световые линии и
+                  скрытые карнизы с промышленным пылесосом. Работаю лично, без
+                  посредников, по официальному договору с гарантией 10 лет и
+                  бесплатным выездом на замер.
+                </p>
+
+                <ul class="hero-benefits">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4" />
+                    </svg>
+                    <span>Гарантия 10 лет по договору</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />
+                    </svg>
+                    <span>Чистый монтаж без пыли</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2" />
+                    </svg>
+                    <span>Выезд на замер бесплатно</span>
+                  </li>
+                </ul>
+
+                <div class="hero-cta-row">
+                  <!-- На мобильном прямой набор tel:, на десктопе — CSS-модалка -->
+                  <a href="tel:+79264801920" class="btn-primary cta-call-mobile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span>Позвонить мне</span>
+                  </a>
+                  <a href="#callback-modal" class="btn-primary cta-call-desktop">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span>Позвонить мне</span>
+                  </a>
+
+                  <a href="#calculator" class="btn-secondary">
+                    <span>Рассчитать стоимость</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 7l10 10M17 7v10H7" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Подтверждающие цифры -->
+              <div class="hero-metrics">
+                <div>
+                  <p class="metric-value tabular">1 240+</p>
+                  <p class="metric-label">сданных объектов в Москве и области</p>
+                </div>
+                <div>
+                  <p class="metric-value tabular">1 день</p>
+                  <p class="metric-label">средний срок монтажа квартиры до 60 м²</p>
+                </div>
+                <div>
+                  <p class="metric-value tabular">0 ₽</p>
+                  <p class="metric-label">точный лазерный замер и смета в день визита</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Правая часть: фото мастера -->
+            <div class="hero-portrait-card">
+              <img
+                src="{% if site_images.hero_master %}{{ site_images.hero_master.image.url }}{% else %}{{ MEDIA_URL }}master/hero_master.jpg{% endif %}"
+                alt="Алексей Соколов — мастер по монтажу натяжных потолков с лазерным дальномером"
+                referrerpolicy="no-referrer"
+                class="hero-portrait-img"
+              />
+              <div class="hero-portrait-caption">
+                <p class="hero-portrait-name">Алексей Соколов</p>
+                <p class="hero-portrait-role">Частный мастер-технолог · Опыт 11 лет</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           2B. БЛОК «ВИДЫ НАТЯЖНЫХ ПОТОЛКОВ» (9 карточек + модальное окно)
+           ================================================================ -->
+      <section id="ceiling-types" class="section-canvas">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <p class="section-kicker">Каталог конструкций и фактур</p>
+              <h2 class="section-title">Виды натяжных потолков</h2>
+            </div>
+            <p class="section-lead" style="margin-top: 0; max-width: 48ch;">
+              Подбираю полотно, профиль и свет под высоту стен, влажность и стиль
+              интерьера. Нажмите на любую карточку, чтобы открыть фото и подробное
+              описание.
+            </p>
+          </div>
+
+          <div class="ceiling-types-grid">
+            <button type="button" class="ceiling-type-card" data-ceiling-type="matte">
+              <div class="ceiling-type-media">
+                <img
+                  src="{% if site_images.ceiling_matte %}{{ site_images.ceiling_matte.image.url }}{% else %}{{ MEDIA_URL }}ceiling_types/ceiling_matte.jpg{% endif %}"
+                  alt="Матовые натяжные потолки в скандинавской гостиной"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="ceiling-type-img"
+                />
+              </div>
+              <div class="ceiling-type-body">
+                <h3 class="ceiling-type-title">Матовые</h3>
+                <p class="ceiling-type-sub">Ровная поверхность без бликов — эффект идеальной штукатурки</p>
+                <span class="ceiling-type-more">Подробнее →</span>
+              </div>
+            </button>
+
+            <button type="button" class="ceiling-type-card" data-ceiling-type="gloss">
+              <div class="ceiling-type-media">
+                <img
+                  src="{% if site_images.ceiling_gloss %}{{ site_images.ceiling_gloss.image.url }}{% else %}{{ MEDIA_URL }}ceiling_types/ceiling_gloss.jpg{% endif %}"
+                  alt="Глянцевые натяжные потолки с зеркальным отражением"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="ceiling-type-img"
+                />
+              </div>
+              <div class="ceiling-type-body">
+                <h3 class="ceiling-type-title">Глянцевые</h3>
+                <p class="ceiling-type-sub">Зеркальный блеск, который визуально добавляет свет и высоту</p>
+                <span class="ceiling-type-more">Подробнее →</span>
+              </div>
+            </button>
+
+            <button type="button" class="ceiling-type-card" data-ceiling-type="satin">
+              <div class="ceiling-type-media">
+                <img
+                  src="{% if site_images.ceiling_satin %}{{ site_images.ceiling_satin.image.url }}{% else %}{{ MEDIA_URL }}ceiling_types/ceiling_satin.jpg{% endif %}"
+                  alt="Сатиновые натяжные потолки с мягким перламутровым блеском"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="ceiling-type-img"
+                />
+              </div>
+              <div class="ceiling-type-body">
+                <h3 class="ceiling-type-title">Сатиновые</h3>
+                <p class="ceiling-type-sub">Деликатный перламутровый отлив без резких зеркальных отражений</p>
+                <span class="ceiling-type-more">Подробнее →</span>
+              </div>
+            </button>
+
+            <button type="button" class="ceiling-type-card" data-ceiling-type="fabric">
+              <div class="ceiling-type-media">
+                <img
+                  src="{% if site_images.ceiling_fabric %}{{ site_images.ceiling_fabric.image.url }}{% else %}{{ MEDIA_URL }}works/work_descor_studio.jpg{% endif %}"
+                  alt="Тканевые натяжные потолки Descor в студии"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="ceiling-type-img"
+                />
+              </div>
+              <div class="ceiling-type-body">
+                <h3 class="ceiling-type-title">Тканевые</h3>
+                <p class="ceiling-type-sub">Дышащее полотно Descor и Clipso с холодным монтажом без пушки</p>
+                <span class="ceiling-type-more">Подробнее →</span>
+              </div>
+            </button>
+
+            <button type="button" class="ceiling-type-card" data-ceiling-type="backlit">
+              <div class="ceiling-type-media">
+                <img
+                  src="{% if site_images.ceiling_backlit %}{{ site_images.ceiling_backlit.image.url }}{% else %}{{ MEDIA_URL }}works/work_floating_bedroom.jpg{% endif %}"
+                  alt="Натяжные потолки с парящей светодиодной подсветкой"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="ceiling-type-img"
+                />
+              </div>
+              <div class="ceiling-type-body">
+                <h3 class="ceiling-type-title">С подсветкой</h3>
+                <p class="ceiling-type-sub">Парящий контур, встроенные световые линии и закарнизный свет</p>
+                <span class="ceiling-type-more">Подробнее →</span>
+              </div>
+            </button>
+
+            <button type="button" class="ceiling-type-card" data-ceiling-type="two-level">
+              <div class="ceiling-type-media">
+                <img
+                  src="{% if site_images.ceiling_two_level %}{{ site_images.ceiling_two_level.image.url }}{% else %}{{ MEDIA_URL }}ceiling_types/ceiling_two_level.jpg{% endif %}"
+                  alt="Двухуровневые натяжные потолки с контурной подсветкой"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="ceiling-type-img"
+                />
+              </div>
+              <div class="ceiling-type-body">
+                <h3 class="ceiling-type-title">Двухуровневые</h3>
+                <p class="ceiling-type-sub">Архитектурное зонирование кухни-гостиной и скрытие коммуникаций</p>
+                <span class="ceiling-type-more">Подробнее →</span>
+              </div>
+            </button>
+
+            <button type="button" class="ceiling-type-card" data-ceiling-type="shadow">
+              <div class="ceiling-type-media">
+                <img
+                  src="{% if site_images.ceiling_shadow %}{{ site_images.ceiling_shadow.image.url }}{% else %}{{ MEDIA_URL }}works/work_shadow_living.jpg{% endif %}"
+                  alt="Теневые натяжные потолки на профиле EuroKRAAB"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="ceiling-type-img"
+                />
+              </div>
+              <div class="ceiling-type-body">
+                <h3 class="ceiling-type-title">Теневые</h3>
+                <p class="ceiling-type-sub">Чёткий теневой шов 6 мм по периметру на профиле EuroKRAAB без заглушек</p>
+                <span class="ceiling-type-more">Подробнее →</span>
+              </div>
+            </button>
+
+            <button type="button" class="ceiling-type-card" data-ceiling-type="gapless">
+              <div class="ceiling-type-media">
+                <img
+                  src="{% if site_images.ceiling_gapless %}{{ site_images.ceiling_gapless.image.url }}{% else %}{{ MEDIA_URL }}works/work_lightlines_kitchen.jpg{% endif %}"
+                  alt="Бесщелевые натяжные потолки KRAAB в кухне-столовой"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="ceiling-type-img"
+                />
+              </div>
+              <div class="ceiling-type-body">
+                <h3 class="ceiling-type-title">Бесщелевые</h3>
+                <p class="ceiling-type-sub">Монолитное примыкание к стене по системе KRAAB без вставки по краю</p>
+                <span class="ceiling-type-more">Подробнее →</span>
+              </div>
+            </button>
+
+            <button type="button" class="ceiling-type-card" data-ceiling-type="print">
+              <div class="ceiling-type-media">
+                <img
+                  src="{% if site_images.ceiling_print %}{{ site_images.ceiling_print.image.url }}{% else %}{{ MEDIA_URL }}ceiling_types/ceiling_print.jpg{% endif %}"
+                  alt="Натяжные потолки с УФ-фотопечатью неба и контурным светом"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="ceiling-type-img"
+                />
+              </div>
+              <div class="ceiling-type-body">
+                <h3 class="ceiling-type-title">Фотопечать</h3>
+                <p class="ceiling-type-sub">Стойкая УФ-печать без запаха на матовых, сатиновых и светопрозрачных полотнах</p>
+                <span class="ceiling-type-more">Подробнее →</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           3B. СРАВНЕНИЕ: РАБОТА НАПРЯМУЮ С МАСТЕРОМ VS КРУПНАЯ КОМПАНИЯ
+           ================================================================ -->
+      <section id="comparison" class="section-comparison-dark">
+        <div class="comparison-bg-grid" aria-hidden="true"></div>
+        <div class="comparison-bg-glow" aria-hidden="true"></div>
+
+        <div class="container comparison-inner">
+          <div class="section-header-split">
+            <div>
+              <p class="section-kicker comparison-kicker">Честное сравнение формата работы</p>
+              <h2 class="section-title comparison-title">
+                Чем я отличаюсь от крупных потолочных компаний
+              </h2>
+            </div>
+            <p class="section-lead comparison-lead">
+              В крупных сетях вы переплачиваете за колл-центр, офис и комиссию
+              менеджера, а монтаж часто отдают случайной наёмной бригаде.
+            </p>
+          </div>
+
+          <div class="comparison-table" role="table" aria-label="Сравнение работы напрямую с мастером и крупной компанией">
+            <div class="comparison-row comparison-head" role="row">
+              <div class="comparison-cell comparison-criteria" role="columnheader">Критерий</div>
+              <div class="comparison-cell comparison-us comparison-us--head" role="columnheader">
+                <span class="comparison-head-us">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span>Напрямую со мной («Горизонт»)</span>
+                </span>
+              </div>
+              <div class="comparison-cell comparison-them comparison-them--head" role="columnheader">
+                Крупная потолочная компания
+              </div>
+            </div>
+
+            <div class="comparison-row" role="row">
+              <div class="comparison-cell comparison-criteria" role="cell">
+                <span class="comparison-num tabular">01</span>
+                <span>Кто замеряет и монтирует</span>
+              </div>
+              <div class="comparison-cell comparison-us" role="cell">
+                <div class="comparison-item">
+                  <span class="comparison-icon comparison-icon--ok" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <p>
+                    <strong>Замер и монтаж — в одних руках.</strong> Я сам снимаю
+                    лазерный замер, отвечаю за каждую деталь и лично сдаю готовый
+                    потолок.
+                  </p>
+                </div>
+              </div>
+              <div class="comparison-cell comparison-them" role="cell">
+                <div class="comparison-item">
+                  <span class="comparison-icon comparison-icon--no" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                  </span>
+                  <p>
+                    На замер приезжает менеджер-продажник, а на установку — другая
+                    свободная бригада с потока.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="comparison-row" role="row">
+              <div class="comparison-cell comparison-criteria" role="cell">
+                <span class="comparison-num tabular">02</span>
+                <span>Прозрачность цены</span>
+              </div>
+              <div class="comparison-cell comparison-us" role="cell">
+                <div class="comparison-item">
+                  <span class="comparison-icon comparison-icon--ok" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <p>
+                    <strong>Фиксированная смета до рубля.</strong> Без наценки на
+                    аренду офисов, колл-центр и % менеджеров.
+                  </p>
+                </div>
+              </div>
+              <div class="comparison-cell comparison-them" role="cell">
+                <div class="comparison-item">
+                  <span class="comparison-icon comparison-icon--no" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                  </span>
+                  <p>
+                    Рекламная цена «от 190 ₽/м²» на объекте часто вырастает на
+                    30–50% за счёт скрытых доплат за углы и профиль.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="comparison-row" role="row">
+              <div class="comparison-cell comparison-criteria" role="cell">
+                <span class="comparison-num tabular">03</span>
+                <span>Подлинность материалов</span>
+              </div>
+              <div class="comparison-cell comparison-us" role="cell">
+                <div class="comparison-item">
+                  <span class="comparison-icon comparison-icon--ok" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <p>
+                    <strong>Проверка перед монтажом.</strong> Показываю УФ-маркировку
+                    Teqtum / Bauf и оригинальный профиль EuroKRAAB до натяжки.
+                  </p>
+                </div>
+              </div>
+              <div class="comparison-cell comparison-them" role="cell">
+                <div class="comparison-item">
+                  <span class="comparison-icon comparison-icon--no" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                  </span>
+                  <p>
+                    Полотно привозят без маркировки — сложно проконтролировать,
+                    не заменён ли бренд на более дешёвый аналог.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="comparison-row" role="row">
+              <div class="comparison-cell comparison-criteria" role="cell">
+                <span class="comparison-num tabular">04</span>
+                <span>Сложные узлы и блоки LED</span>
+              </div>
+              <div class="comparison-cell comparison-us" role="cell">
+                <div class="comparison-item">
+                  <span class="comparison-icon comparison-icon--ok" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <p>
+                    <strong>Инженерный подход.</strong> Вывожу блоки питания в
+                    доступный сервисный люк, запиливаю теневые углы под 45°.
+                  </p>
+                </div>
+              </div>
+              <div class="comparison-cell comparison-them" role="cell">
+                <div class="comparison-item">
+                  <span class="comparison-icon comparison-icon--no" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                  </span>
+                  <p>
+                    Блоки питания часто прячут за полотном — при замене драйвера
+                    через 2–3 года приходится снимать потолок.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="comparison-row" role="row">
+              <div class="comparison-cell comparison-criteria" role="cell">
+                <span class="comparison-num tabular">05</span>
+                <span>Оплата и гарантия</span>
+              </div>
+              <div class="comparison-cell comparison-us" role="cell">
+                <div class="comparison-item">
+                  <span class="comparison-icon comparison-icon--ok" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <p>
+                    <strong>Оплата после приёмки с фонариком.</strong> Официальный
+                    договор, гарантия 10 лет и мой прямой номер телефона.
+                  </p>
+                </div>
+              </div>
+              <div class="comparison-cell comparison-them" role="cell">
+                <div class="comparison-item">
+                  <span class="comparison-icon comparison-icon--no" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                  </span>
+                  <p>
+                    Предоплата 50–70% до работ, а при гарантийном вопросе —
+                    ожидание через отдел рекламаций.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="comparison-summary">
+            <div class="comparison-summary-text">
+              <span class="comparison-saving tabular">−15–25%</span>
+              <p>
+                <strong>В среднем выгоднее на 15–25%</strong> при тех же оригинальных
+                полотнах Bauf, Teqtum KM2 и профиле EuroKRAAB — без наценки на
+                аренду офисов, рекламу и колл-центр.
+              </p>
+            </div>
+            <a
+              href="#messenger-modal"
+              class="btn-primary comparison-summary-cta"
+              data-messenger-modal-trigger
+            >
+              <span>Написать мне</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           3. БЛОК «МОИ РАБОТЫ» (Чистый CSS-слайдер + полноэкранный Lightbox)
+           ================================================================ -->
+      <section id="works" class="section-white">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <p class="section-kicker">Портфолио готовых объектов</p>
+              <h2 class="section-title">Мои выполненные проекты</h2>
+              <p class="section-lead">
+                Реальные сдачи в квартирах и домах. Переключайте слайды стрелками
+                или пагинацией, а клик по фото откроет проект на весь экран.
+              </p>
+            </div>
+          </div>
+
+          <div class="carousel-shell" id="my-work-slider" data-slider="my-work">
+            <!-- Сцена слайдера с круглыми стрелками по бокам и по центру -->
+            <div class="carousel-stage">
+              <button
+                type="button"
+                class="slider-arrow slider-arrow--prev"
+                data-slider-prev
+                aria-label="Предыдущий проект"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+
+              <div
+                class="carousel-viewport"
+                tabindex="0"
+                aria-roledescription="carousel"
+                aria-label="Выполненные проекты"
+              >
+                <div class="carousel-track" data-slider-track>
+                  <!-- Слайд 1 -->
+                  <article class="project-slide">
+                    <div class="project-media-wrap">
+                      <a href="#lightbox-1" class="project-media-link">
+                        <img
+                          src="{% if site_images.work_shadow_living %}{{ site_images.work_shadow_living.image.url }}{% else %}{{ MEDIA_URL }}works/work_shadow_living.jpg{% endif %}"
+                          alt="Гостиная с теневым профилем EuroKRAAB и магнитным треком — 34 м²"
+                          referrerpolicy="no-referrer"
+                          class="project-media-img"
+                        />
+                      </a>
+                      <a href="#lightbox-1" class="lightbox-trigger-btn">На весь экран</a>
+                    </div>
+                    <div class="project-info">
+                      <div class="project-meta">
+                        <span class="project-meta-strong tabular">34 м²</span>
+                        <span aria-hidden="true">·</span>
+                        <span>Bauf 205 (матовый белый)</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="project-meta-accent">Срок: 1 день (7 часов)</span>
+                      </div>
+                      <div class="project-heading-row">
+                        <h3 class="project-title">Гостиная с теневым профилем и магнитным треком</h3>
+                        <span class="project-location">ЖК «Символ», ЮВАО</span>
+                      </div>
+                      <p class="project-desc">
+                        Монтаж на алюминиевый теневой профиль EuroKRAAB с чётким 6-миллиметровым зазором по периметру, интеграция встраиваемого шинопровода и скрытой ниши под шторы.
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Слайд 2 -->
+                  <article class="project-slide">
+                    <div class="project-media-wrap">
+                      <a href="#lightbox-2" class="project-media-link">
+                        <img
+                          src="{% if site_images.work_floating_bedroom %}{{ site_images.work_floating_bedroom.image.url }}{% else %}{{ MEDIA_URL }}works/work_floating_bedroom.jpg{% endif %}"
+                          alt="Спальня с парящим контуром и скрытой нишей — 21 м²"
+                          referrerpolicy="no-referrer"
+                          class="project-media-img"
+                        />
+                      </a>
+                      <a href="#lightbox-2" class="lightbox-trigger-btn">На весь экран</a>
+                    </div>
+                    <div class="project-info">
+                      <div class="project-meta">
+                        <span class="project-meta-strong tabular">21 м²</span>
+                        <span aria-hidden="true">·</span>
+                        <span>MSD Premium (матовый)</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="project-meta-accent">Срок: 5 часов</span>
+                      </div>
+                      <div class="project-heading-row">
+                        <h3 class="project-title">Спальня с парящим контуром и скрытой нишей</h3>
+                        <span class="project-location">ЖК «Сердце Столицы», СЗАО</span>
+                      </div>
+                      <p class="project-desc">
+                        Тёплая архитектурная подсветка 3000K по трём стенам с диммированием, бесшумный блок питания в сервисном люке и глубокая скрытая ниша ПК-15 под шторы.
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Слайд 3 -->
+                  <article class="project-slide">
+                    <div class="project-media-wrap">
+                      <a href="#lightbox-3" class="project-media-link">
+                        <img
+                          src="{% if site_images.work_lightlines_kitchen %}{{ site_images.work_lightlines_kitchen.image.url }}{% else %}{{ MEDIA_URL }}works/work_lightlines_kitchen.jpg{% endif %}"
+                          alt="Кухня-столовая со световыми линиями Slott — 28 м²"
+                          referrerpolicy="no-referrer"
+                          class="project-media-img"
+                        />
+                      </a>
+                      <a href="#lightbox-3" class="lightbox-trigger-btn">На весь экран</a>
+                    </div>
+                    <div class="project-info">
+                      <div class="project-meta">
+                        <span class="project-meta-strong tabular">28 м²</span>
+                        <span aria-hidden="true">·</span>
+                        <span>Teqtum KM2 (пожаробезопасный)</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="project-meta-accent">Срок: 1 день (8 часов)</span>
+                      </div>
+                      <div class="project-heading-row">
+                        <h3 class="project-title">Кухня-столовая со световыми линиями Slott</h3>
+                        <span class="project-location">Химки, ЖК «Маяк»</span>
+                      </div>
+                      <p class="project-desc">
+                        Основное освещение на встроенных световых линиях 30 мм с рассеивателем и акцентной подсветкой зоны острова. Полотно сертифицировано по классу КМ2.
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Слайд 4 -->
+                  <article class="project-slide">
+                    <div class="project-media-wrap">
+                      <a href="#lightbox-4" class="project-media-link">
+                        <img
+                          src="{% if site_images.work_track_hallway %}{{ site_images.work_track_hallway.image.url }}{% else %}{{ MEDIA_URL }}works/work_track_hallway.jpg{% endif %}"
+                          alt="Коридор и прихожая с осевым треком — 16 м²"
+                          referrerpolicy="no-referrer"
+                          class="project-media-img"
+                        />
+                      </a>
+                      <a href="#lightbox-4" class="lightbox-trigger-btn">На весь экран</a>
+                    </div>
+                    <div class="project-info">
+                      <div class="project-meta">
+                        <span class="project-meta-strong tabular">16 м²</span>
+                        <span aria-hidden="true">·</span>
+                        <span>MSD Premium (супермат)</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="project-meta-accent">Срок: 4,5 часа</span>
+                      </div>
+                      <div class="project-heading-row">
+                        <h3 class="project-title">Коридор и прихожая с осевым треком</h3>
+                        <span class="project-location">Одинцово, ЖК «Сколковский»</span>
+                      </div>
+                      <p class="project-desc">
+                        Точная геометрия примыкания к декоративным деревянным рейкам и дверям скрытого монтажа. Чистая установка с промышленным пылесосом без следов на покраске.
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Слайд 5 -->
+                  <article class="project-slide">
+                    <div class="project-media-wrap">
+                      <a href="#lightbox-5" class="project-media-link">
+                        <img
+                          src="{% if site_images.work_descor_studio %}{{ site_images.work_descor_studio.image.url }}{% else %}{{ MEDIA_URL }}works/work_descor_studio.jpg{% endif %}"
+                          alt="Квартира-студия с тканевым полотном Descor — 42 м²"
+                          referrerpolicy="no-referrer"
+                          class="project-media-img"
+                        />
+                      </a>
+                      <a href="#lightbox-5" class="lightbox-trigger-btn">На весь экран</a>
+                    </div>
+                    <div class="project-info">
+                      <div class="project-meta">
+                        <span class="project-meta-strong tabular">42 м²</span>
+                        <span aria-hidden="true">·</span>
+                        <span>Тканевый Descor D-Premium</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="project-meta-accent">Срок: 1 день (9 часов)</span>
+                      </div>
+                      <div class="project-heading-row">
+                        <h3 class="project-title">Квартира-студия с тканевым полотном Descor</h3>
+                        <span class="project-location">ЖК «ЗИЛАРТ», ЮАО</span>
+                      </div>
+                      <p class="project-desc">
+                        Холодный монтаж без тепловой пушки. Дышащее акустическое полотно с фактурой матовой штукатурки и интегрированной нишей под моторизованный карниз.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="slider-arrow slider-arrow--next"
+                data-slider-next
+                aria-label="Следующий проект"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Пагинация (генерируется и синхронизируется из script.js) -->
+            <div class="carousel-pagination" data-slider-dots role="tablist" aria-label="Выбор слайда"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           3C. ТИПОВЫЕ ГОТОВЫЕ СМЕТЫ ПОД КЛЮЧ + ПРОВЕРКА СМЕТЫ КОНКУРЕНТА
+           ================================================================ -->
+      <section id="estimates" class="section-white">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <p class="section-kicker">Реальные бюджеты без рекламных уловок</p>
+              <h2 class="section-title">
+                Типовые готовые сметы под ключ в Москве
+              </h2>
+            </div>
+            <p class="section-lead" style="margin-top: 0; max-width: 46ch;">
+              Показываю полную стоимость с материалами, профилем, освещением,
+              нишами и чистым монтажом — чтобы вы заранее понимали реальный бюджет.
+            </p>
+          </div>
+
+          <div class="estimates-grid">
+            <!-- Смета 1 -->
+            <article class="estimate-card">
+              <div>
+                <p class="estimate-meta tabular">01 · Спальня 16 м² · 4 часа</p>
+                <h3 class="estimate-title">Теневой потолок со скрытой нишей</h3>
+                <p class="estimate-price tabular">34 800 ₽</p>
+                <p class="estimate-price-note">под ключ, без доплат</p>
+
+                <ul class="estimate-specs">
+                  <li>Полотно MSD Premium (матовый, 16 м²)</li>
+                  <li>Теневой алюминиевый профиль EuroKRAAB (16 м.п.)</li>
+                  <li>6 точечных светильников с разводкой в гофре</li>
+                  <li>Скрытая гардина-ниша ПК-15 (3,2 м)</li>
+                  <li>Чистый монтаж с пылесосом и договор на 10 лет</li>
+                </ul>
+              </div>
+              <a href="#callback-modal" class="estimate-cta">
+                Рассчитать похожую комнату →
+              </a>
+            </article>
+
+            <!-- Смета 2 -->
+            <article class="estimate-card estimate-card--featured">
+              <div>
+                <p class="estimate-meta tabular">02 · Кухня-гостиная 26 м² · 1 день</p>
+                <h3 class="estimate-title">Bauf + световые линии и трек</h3>
+                <p class="estimate-price tabular">68 500 ₽</p>
+                <p class="estimate-price-note">под ключ, с блоками питания</p>
+
+                <ul class="estimate-specs">
+                  <li>Полотно Bauf 205 Германия (экокласс A+, 26 м²)</li>
+                  <li>Бесщелевой профиль KRAAB по периметру (22 м.п.)</li>
+                  <li>Световые линии 6 м.п. + блок питания 24V в нише</li>
+                  <li>Скрытая ниша под шторы ПК-15 + обвод 2 труб</li>
+                  <li>Закладная под люстру над островом и уборка</li>
+                </ul>
+              </div>
+              <a href="#callback-modal" class="estimate-cta estimate-cta--primary">
+                Заказать точный замер →
+              </a>
+            </article>
+
+            <!-- Смета 3 -->
+            <article class="estimate-card">
+              <div>
+                <p class="estimate-meta tabular">03 · Евродвушка 48 м² · 1 день</p>
+                <h3 class="estimate-title">Квартира в новостройке под ключ</h3>
+                <p class="estimate-price tabular">94 200 ₽</p>
+                <p class="estimate-price-note">под ключ за 4 помещения</p>
+
+                <ul class="estimate-specs">
+                  <li>Полотно MSD Premium 48 м² (комнаты, коридор, с/у)</li>
+                  <li>Комбинация: теневой EuroKRAAB + стандарт в с/у</li>
+                  <li>18 точечных светильников + 2 закладные под люстры</li>
+                  <li>2 скрытые ниши под шторы ПК-5 (6,5 м суммарно)</li>
+                  <li>Сверление по керамограниту в ванной и вывоз мусора</li>
+                </ul>
+              </div>
+              <a href="#callback-modal" class="estimate-cta">
+                Получить смету на квартиру →
+              </a>
+            </article>
+          </div>
+
+          <!-- Лид-магнит: Проверка сметы конкурента -->
+          <div class="audit-banner">
+            <div class="audit-banner-text">
+              <p class="audit-kicker">Бесплатная проверка за 15 минут</p>
+              <h3 class="audit-title">
+                Уже есть расчёт от другой компании? Пришлите смету — проверим на скрытые наценки
+              </h3>
+              <p class="audit-desc">
+                Отправьте фото или PDF сметы конкурента мне в WhatsApp или Telegram.
+                Подскажу, какие позиции действительно нужны, где заложены
+                избыточные работы, и честно посчитаю свой вариант под ключ.
+              </p>
+            </div>
+
+            <div class="audit-banner-actions">
+              <a
+                href="https://wa.me/79264801920?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D1%81%D0%BC%D0%B5%D1%82%D1%83%20%D0%BE%D1%82%20%D0%B4%D1%80%D1%83%D0%B3%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B8%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D1%83."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary audit-btn-wa"
+              >
+                <span>Отправить смету в WhatsApp</span>
+              </a>
+              <a
+                href="https://t.me/gorizont_potolki"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="scoreboard-btn-outline audit-btn-tg"
+              >
+                <span>Отправить в Telegram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           4. КАЛЬКУЛЯТОР СТОИМОСТИ (Расчёт в script.js по кнопке «Рассчитать»)
+           ================================================================ -->
+      <section id="calculator" class="section-canvas calc-root">
+        <div class="container">
+          <div style="max-width: 680px; margin-bottom: 40px;">
+            <p class="section-kicker">Онлайн-смета по актуальным прайсам</p>
+            <h2 class="section-title">Рассчитайте стоимость Вашего проекта</h2>
+            <p class="section-lead">
+              Выберите материал полотна, профиль, освещение, карнизную зону и
+              площадь помещения, затем нажмите «Рассчитать» для обновления сметы.
+            </p>
+          </div>
+
+          <div class="calc-grid">
+            <!-- Левая колонка: элементы управления -->
+            <div class="calc-controls-card">
+              <div class="calc-selects-grid">
+                <div>
+                  <label for="calc-material" class="field-label">
+                    Материал и бренд полотна
+                  </label>
+                  <div class="select-wrap">
+                    <select id="calc-material" class="field-select">
+                      <option value="msd-classic">MSD Classic (690 ₽/м²)</option>
+                      <option value="msd-premium" selected>MSD Premium (850 ₽/м²)</option>
+                      <option value="bauf">Bauf 205 Германия (1 090 ₽/м²)</option>
+                      <option value="teqtum">Teqtum KM2 пожаробезопасный (1 290 ₽/м²)</option>
+                      <option value="descor">Тканевые Descor (2 450 ₽/м²)</option>
+                    </select>
+                    <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+                  <p class="field-hint">Сертифицированные бесшовные полотна без запаха.</p>
+                </div>
+
+                <div>
+                  <label for="calc-profile" class="field-label">
+                    Система крепления (профиль)
+                  </label>
+                  <div class="select-wrap">
+                    <select id="calc-profile" class="field-select">
+                      <option value="standard">Стандартный со вставкой (290 ₽/м.п.)</option>
+                      <option value="shadow" selected>Теневой EuroKRAAB (1 150 ₽/м.п.)</option>
+                      <option value="floating">Парящий с подсветкой (1 650 ₽/м.п.)</option>
+                      <option value="gapless">Бесщелевой KRAAB (1 050 ₽/м.п.)</option>
+                    </select>
+                    <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+                  <p class="field-hint">Алюминиевые профили с точной запиловкой углов под 45°.</p>
+                </div>
+
+                <div>
+                  <label for="calc-lighting" class="field-label">
+                    Освещение
+                  </label>
+                  <div class="select-wrap">
+                    <select id="calc-lighting" class="field-select">
+                      <option value="chandelier">Стандартная люстра</option>
+                      <option value="spots" selected>Точечные светильники</option>
+                      <option value="lines">Световые линии</option>
+                      <option value="track">Трековая система</option>
+                    </select>
+                    <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+                  <p class="field-hint">Включает кабельную разводку в гофре и закладные.</p>
+                </div>
+
+                <div>
+                  <label for="calc-curtain" class="field-label">
+                    Карнизы и ниши для штор
+                  </label>
+                  <div class="select-wrap">
+                    <select id="calc-curtain" class="field-select">
+                      <option value="none">Без карниза (0 ₽)</option>
+                      <option value="plastic">Накладной пластиковый (3 600 ₽)</option>
+                      <option value="pk15" selected>Скрытая ниша ПК-15 / ПК-5 (9 400 ₽)</option>
+                      <option value="electric">Ниша под электрокарниз (14 800 ₽)</option>
+                    </select>
+                    <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+                  <p class="field-hint">Усиленный алюминиевый профиль или вывод питания 220В.</p>
+                </div>
+              </div>
+
+              <!-- Горизонтальный скролл (ползунок) выбора площади помещения -->
+              <div class="area-block">
+                <div class="area-header">
+                  <div>
+                    <label for="calc-area-range" class="field-label" style="margin-bottom: 2px;">
+                      Площадь помещения (м²)
+                    </label>
+                    <p class="field-hint" style="margin-top: 0;">
+                      Передвиньте горизонтальный ползунок от 10 до 100 м²
+                    </p>
+                  </div>
+                  <div class="area-readout tabular" aria-label="Выбранная площадь">
+                    <span id="calc-area-value">24</span>
+                    <span style="font-size: 13px; color: var(--ink-muted); font-family: var(--font-sans);">м²</span>
+                  </div>
+                </div>
+
+                <div class="area-slider-wrap">
+                  <input
+                    type="range"
+                    id="calc-area-range"
+                    class="area-range-input"
+                    min="10"
+                    max="100"
+                    step="1"
+                    value="24"
+                    aria-label="Площадь помещения в квадратных метрах"
+                  />
+                  <div class="area-scale" aria-label="Быстрый выбор площади">
+                    <button type="button" class="area-scale-btn" data-area-preset="10">10 м²</button>
+                    <button type="button" class="area-scale-btn is-active" data-area-preset="24">24 м²</button>
+                    <button type="button" class="area-scale-btn" data-area-preset="45">45 м²</button>
+                    <button type="button" class="area-scale-btn" data-area-preset="60">60 м²</button>
+                    <button type="button" class="area-scale-btn" data-area-preset="80">80 м²</button>
+                    <button type="button" class="area-scale-btn" data-area-preset="100">100 м²</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Правая колонка: табло результата и предупреждение под таблом -->
+            <div class="calc-scoreboard-col">
+              <div id="calc-result" class="calc-scoreboard">
+                <div>
+                  <div class="scoreboard-top">
+                    <span>Ориентировочная смета</span>
+                    <span id="scoreboard-area-badge" class="scoreboard-area-badge tabular">24 м²</span>
+                  </div>
+
+                  <div class="scoreboard-total-block">
+                    <p class="scoreboard-total-label">
+                      Итого за материалы и чистый монтаж
+                    </p>
+                    <div id="scoreboard-total-value" class="scoreboard-total-value" aria-live="polite">62 760 ₽</div>
+                    <p id="scoreboard-status" class="scoreboard-status">
+                      Актуальный расчёт для выбранных параметров
+                    </p>
+                  </div>
+
+                  <dl class="scoreboard-breakdown">
+                    <div class="breakdown-row">
+                      <dt>Полотно и раскрой</dt>
+                      <dd id="cost-canvas" class="cost-canvas">20 400 ₽</dd>
+                    </div>
+                    <div class="breakdown-row">
+                      <dt>Профиль и крепление по периметру</dt>
+                      <dd id="cost-profile" class="cost-profile">23 000 ₽</dd>
+                    </div>
+                    <div class="breakdown-row">
+                      <dt>Освещение и кабельная разводка</dt>
+                      <dd id="cost-lighting" class="cost-lighting">9 960 ₽</dd>
+                    </div>
+                    <div class="breakdown-row">
+                      <dt>Карнизная зона / ниша</dt>
+                      <dd id="cost-curtain" class="cost-curtain">9 400 ₽</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="scoreboard-actions">
+                  <button type="button" id="calc-submit-btn" class="btn-primary scoreboard-btn-calc">
+                    <span>Рассчитать</span>
+                  </button>
+                  <a href="#callback-modal" class="scoreboard-btn-outline">
+                    <span>Пригласить на замер →</span>
+                  </a>
+                  <p class="scoreboard-disclaimer">
+                    Точная стоимость фиксируется после бесплатного замера.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           5. БЛОК «ИЗ ЧЕГО СКЛАДЫВАЕТСЯ СТОИМОСТЬ НАТЯЖНОГО ПОТОЛКА»
+           ================================================================ -->
+      <section id="pricing" class="section-white">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <p class="section-kicker">Прозрачная структура сметы</p>
+              <h2 class="section-title">
+                Из чего складывается стоимость натяжного потолка
+              </h2>
+            </div>
+            <p class="section-lead" style="margin-top: 0; max-width: 44ch;">
+              Без скрытых доплат за углы, закладные и доставку. Каждая позиция
+              фиксируется в договоре до начала монтажа.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- 01 -->
+            <article class="pricing-card pricing-card--wide">
+              <div>
+                <div class="pricing-card-top">
+                  <span class="pricing-index tabular">01.</span>
+                  <div class="pricing-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                      <polyline points="2 17 12 22 22 17" />
+                      <polyline points="2 12 12 17 22 12" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="pricing-card-title">Полотно</h3>
+                <p class="pricing-card-summary">
+                  Класс пожаробезопасности, ширина рулона и бренд (ПВХ или ткань).
+                </p>
+                <p class="pricing-card-details">
+                  Плотность и сертификация определяют, как потолок сохранит форму
+                  через 10 лет. Бесшовные полотна Bauf, Teqtum KM2 и тканевые
+                  Descor не провисают, не имеют запаха и выдерживают влажность.
+                </p>
+              </div>
+              <div class="pricing-card-foot">Обычно 25–35% сметы</div>
+            </article>
+
+            <!-- 02 -->
+            <article class="pricing-card pricing-card--wide">
+              <div>
+                <div class="pricing-card-top">
+                  <span class="pricing-index tabular">02.</span>
+                  <div class="pricing-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <line x1="3" y1="9" x2="21" y2="9" />
+                      <line x1="9" y1="21" x2="9" y2="9" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="pricing-card-title">Система крепления (профиль)</h3>
+                <p class="pricing-card-summary">
+                  Классический багет с заглушкой или сложные алюминиевые системы.
+                </p>
+                <p class="pricing-card-details">
+                  Теневой профиль EuroKRAAB, бесщелевой KRAAB или парящий с
+                  подсветкой требуют точной запиловки углов под 45° и идеально
+                  ровного примыкания, что напрямую влияет на эстетику стыка со стеной.
+                </p>
+              </div>
+              <div class="pricing-card-foot">Обычно 20–30% сметы</div>
+            </article>
+
+            <!-- 03 -->
+            <article class="pricing-card pricing-card--third">
+              <div>
+                <div class="pricing-card-top">
+                  <span class="pricing-index tabular">03.</span>
+                  <div class="pricing-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="pricing-card-title">Светотехника и разводка</h3>
+                <p class="pricing-card-summary">
+                  Точки света, закладные под люстры, ниши под треки и LED-ленты.
+                </p>
+                <p class="pricing-card-details">
+                  Прокладка кабеля в гофре по перекрытию, установка закладных,
+                  блоков питания с доступом для обслуживания и фрезеровка под
+                  треки или световые линии.
+                </p>
+              </div>
+              <div class="pricing-card-foot">Обычно 20–25% сметы</div>
+            </article>
+
+            <!-- 04 -->
+            <article class="pricing-card pricing-card--third">
+              <div>
+                <div class="pricing-card-top">
+                  <span class="pricing-index tabular">04.</span>
+                  <div class="pricing-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M3 5h18M4 5v14M20 5v14M8 5v10M16 5v10M4 15h16" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="pricing-card-title">Карнизные зоны и обводы</h3>
+                <p class="pricing-card-summary">
+                  Скрытые ниши для штор, обход труб отопления и сложных углов.
+                </p>
+                <p class="pricing-card-details">
+                  Оформление оконной зоны профилем ПК-5 / ПК-15 или нишей под
+                  электрокарниз, аккуратные обводы стояков и работа со сложной
+                  геометрией стен и керамогранитом.
+                </p>
+              </div>
+              <div class="pricing-card-foot">Обычно 10–15% сметы</div>
+            </article>
+
+            <!-- 05 -->
+            <article class="pricing-card pricing-card--third">
+              <div>
+                <div class="pricing-card-top">
+                  <span class="pricing-index tabular">05.</span>
+                  <div class="pricing-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="pricing-card-title">Работы и комплектующие</h3>
+                <p class="pricing-card-summary">
+                  Монтаж с пылесосом, сертифицированный крепёж и гарантия.
+                </p>
+                <p class="pricing-card-details">
+                  Перфораторы с пылеудалением, композитные баллоны, немецкий
+                  крепёж. После сдачи убираю строительный мусор и выдаю договор
+                  с гарантией 10 лет.
+                </p>
+              </div>
+              <div class="pricing-card-foot">Фиксируется в договоре</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           5B. ЧАСТЫЕ ВОПРОСЫ (FAQ на чистом HTML <details> без JavaScript)
+           ================================================================ -->
+      <section id="faq" class="section-canvas">
+        <div class="container">
+          <div class="faq-layout">
+            <div class="faq-intro">
+              <p class="section-kicker">Ответы технолога до выезда</p>
+              <h2 class="section-title">Частые вопросы перед замером</h2>
+              <p class="section-lead">
+                Собрали главные вопросы, которые задают владельцы квартир перед
+                монтажом потолков в готовом ремонте и новостройках.
+              </p>
+            </div>
+
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary class="faq-summary">
+                  <span>Можно ли устанавливать натяжной потолок после поклейки обоев и покраски стен?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-body">
+                  <p>
+                    Да, в большинстве квартир я работаю именно по чистовой
+                    отделке стен. Использую перфораторы с системой активного
+                    пылеудаления, а при монтаже по окрашенным стенам и обоям
+                    работаю аккуратно и без перегрева — швы обоев и краска не
+                    страдают.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary class="faq-summary">
+                  <span>На сколько сантиметров опустится потолок с теневым профилем и треками?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-body">
+                  <p>
+                    При стандартном или теневом профиле EuroKRAAB минимальный
+                    опуск составляет 4–5 см от самой нижней точки базового
+                    перекрытия. Если планируются встроенные магнитные треки или
+                    глубокая скрытая ниша ПК-15, закладывается 6–8 см. Точный
+                    уровень отбиваю лазером на бесплатном замере.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary class="faq-summary">
+                  <span>Будет ли запах после установки ПВХ-потолка?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-body">
+                  <p>
+                    Сертифицированные полотна MSD Premium, Bauf 205 и Teqtum KM2
+                    не выделяют токсичных испарений. Лёгкий технический запах
+                    нагретой плёнки полностью выветривается за 2–4 часа после
+                    проветривания. Если нужен монтаж вообще без нагрева —
+                    предлагаю тканевые потолки Descor.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary class="faq-summary">
+                  <span>Насколько безопасна работа с газовым оборудованием в квартире?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-body">
+                  <p>
+                    Я использую исключительно современные взрывобезопасные
+                    полимерно-композитные баллоны с клапаном сброса давления и
+                    итальянскими редукторами. Они сертифицированы для жилых
+                    помещений и проходят регулярную проверку.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary class="faq-summary">
+                  <span>Что делать, если перегорит блок питания подсветки или зальют соседи?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-body">
+                  <p>
+                    Все блоки питания для парящей подсветки, световых линий и
+                    треков я заранее размещаю в легкодоступном месте (в щитке,
+                    гардеробной или за компактным люком) — снимать потолок не
+                    придётся. При заливе ПВХ-полотно удержит до 100 литров воды
+                    на м²: я аккуратно солью воду через отверстие светильника
+                    и просушу потолок.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary class="faq-summary">
+                  <span>Как убедиться, что мне установят оригинальный Bauf или Teqtum KM2?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-body">
+                  <p>
+                    Перед началом монтажа я показываю заводскую упаковку и
+                    маркировку на кромке рулона (у Teqtum KM2 — скрытая
+                    УФ-маркировка, которую я подсвечиваю УФ-фонариком прямо
+                    при вас), а наименование полотна фиксируется в договоре.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           6. ФОРМА ЗАЯВКИ (Чистая HTML5-валидация + подтверждение на :target)
+           ================================================================ -->
+      <section id="contacts" class="section-white">
+        <div class="container">
+          <div class="lead-grid">
+            <div>
+              <p class="section-kicker">Бесплатный выезд на замер</p>
+              <h2 class="section-title">Запишитесь на бесплатный замер</h2>
+              <p class="section-lead">
+                Остались вопросы? Перезвоню за 5 минут, привезу образцы
+                полотен Bauf, MSD, Teqtum и Descor, покажу профили в разрезе и
+                составлю точную фиксированную смету на месте.
+              </p>
+
+              <div class="direct-contacts">
+                <p style="font-size: 12px; color: var(--ink-muted);">
+                  Мой прямой телефон
+                </p>
+                <a href="tel:+79264801920" class="direct-phone tabular">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span>+7 (926) 480-19-20</span>
+                </a>
+                <p style="font-size: 12px; color: var(--ink-muted); margin-top: 4px;">
+                  Ежедневно с 09:00 до 21:00
+                </p>
+
+                <div class="direct-messengers">
+                  <a
+                    href="https://wa.me/79264801920"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="messenger-link-btn messenger-link-btn--wa"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.89-9.91 9.89Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                    <span>Написать в WhatsApp</span>
+                  </a>
+                  <a
+                    href="https://t.me/gorizont_potolki"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="messenger-link-btn messenger-link-btn--tg"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M21.93 3.47a1.15 1.15 0 0 0-1.18-.2L2.49 10.32a1.12 1.12 0 0 0 .06 2.11l4.46 1.44 1.72 5.38c.15.46.72.64 1.11.35l2.63-2.02 4.62 3.4c.44.32 1.07.09 1.19-.44l3.84-16.1a1.14 1.14 0 0 0-.19-.97Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                    <span>Написать в Telegram</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="lead-form-card">
+              <!-- Сообщение об успехе на чистом CSS (:target) -->
+              <div id="form-success" class="form-success-box" role="status">
+                <p class="form-success-title">Заявка принята!</p>
+                <p class="form-success-text">
+                  Спасибо за обращение. Я свяжусь с вами в течение 5 минут
+                  для согласования удобного времени бесплатного замера.
+                </p>
+                <a href="#contacts" class="form-success-close">
+                  Скрыть уведомление
+                </a>
+              </div>
+
+              <!-- Форма записи на замер (отправляется через AJAX без перезагрузки страницы, с fallback на POST) -->
+              <form
+                id="lead-form"
+                action="{% url 'main:index' %}"
+                method="post"
+                accept-charset="UTF-8"
+                data-ajax-form
+                data-ajax-url="{% url 'main:submit_contact' %}"
+              >
+                {% csrf_token %}
+                <div
+                  id="lead-form-status"
+                  class="modal-form-status"
+                  role="alert"
+                  aria-live="polite"
+                  hidden
+                ></div>
+                <div class="form-row-2">
+                  <div>
+                    <label for="lead-name" class="field-label">Имя</label>
+                    <input
+                      id="lead-name"
+                      name="send_name"
+                      type="text"
+                      required
+                      minlength="2"
+                      autocomplete="name"
+                      placeholder="Ваше имя"
+                      class="field-input"
+                    />
+                    <span class="field-error-hint">
+                      Укажите имя (минимум 2 символа).
+                    </span>
+                  </div>
+
+                  <div>
+                    <label for="lead-phone" class="field-label">
+                      Номер телефона
+                    </label>
+                    <input
+                      id="lead-phone"
+                      name="send_phone"
+                      type="tel"
+                      inputmode="tel"
+                      required
+                      autocomplete="tel"
+                      pattern="^(\+7|8)[\s\-]?\(?\d{3}\)?[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}$"
+                      title="Введите номер в формате +7 (999) 123-45-67"
+                      placeholder="+7 (999) 123-45-67"
+                      class="field-input tabular"
+                    />
+                    <span class="field-error-hint">
+                      Формат номера: +7 (999) 123-45-67 или 89991234567.
+                    </span>
+                  </div>
+                </div>
+
+                <label class="consent-label">
+                  <input type="checkbox" name="consent" required checked />
+                  <span>
+                    Даю согласие на обработку персональных данных для связи и
+                    расчёта стоимости монтажа натяжного потолка.
+                  </span>
+                </label>
+
+                <div class="form-submit-row">
+                  <button type="submit" class="btn-primary">
+                    <span>Отправить заявку</span>
+                  </button>
+                  <p class="form-note">
+                    Без спама и навязчивых звонков. Выезд на замер бесплатный.
+                  </p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           7. КАРТА «ГЕОГРАФИЯ МОЕЙ РАБОТЫ» (Интерактивная карта Leaflet)
+           ================================================================ -->
+      <section id="geography" class="section-canvas">
+        <div class="container">
+          <div style="max-width: 680px; margin-bottom: 36px;">
+            <p class="section-kicker">Карта выездов и сданных объектов</p>
+            <h2 class="section-title">География моей работы</h2>
+            <p class="section-lead">
+              Выезжаю на бесплатный замер по всей Москве и в города ближайшего
+              Подмосковья. Нажмите на район в списке, ставьте собственные точки
+              объектов на карте или обведите рабочую территорию контуром.
+            </p>
+          </div>
+
+          <div class="geo-grid">
+            <!-- Левая колонка: список районов и пользовательских точек -->
+            <div class="geo-list-panel">
+              <div class="geo-list-header">
+                <span>Районы и локации</span>
+                <span
+                  id="geo-points-count"
+                  class="tabular"
+                  style="font-size: 12px; color: var(--ink-muted);"
+                >
+                  8 точек
+                </span>
+              </div>
+
+              <div class="geo-list-scroll" id="geo-list-scroll">
+                <a
+                  class="geo-item-link"
+                  target="geo-map-frame"
+                  href="https://www.openstreetmap.org/export/embed.html?bbox=37.5573%2C55.7258%2C37.6773%2C55.7858&amp;layer=mapnik&amp;marker=55.7558%2C37.6173"
+                >
+                  <div class="geo-item-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span>Центральный округ (ЦАО)</span>
+                  </div>
+                  <p class="geo-item-sub">Москва · Хамовники, Пресня · 48 объектов</p>
+                </a>
+
+                <a
+                  class="geo-item-link"
+                  target="geo-map-frame"
+                  href="https://www.openstreetmap.org/export/embed.html?bbox=37.6442%2C55.7228%2C37.7442%2C55.7728&amp;layer=mapnik&amp;marker=55.7478%2C37.6942"
+                >
+                  <div class="geo-item-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span>ЖК «Символ» и ЮВАО</span>
+                  </div>
+                  <p class="geo-item-sub">Москва · Лефортово · 34 объекта</p>
+                </a>
+
+                <a
+                  class="geo-item-link"
+                  target="geo-map-frame"
+                  href="https://www.openstreetmap.org/export/embed.html?bbox=37.4582%2C55.7394%2C37.5582%2C55.7894&amp;layer=mapnik&amp;marker=55.7644%2C37.5082"
+                >
+                  <div class="geo-item-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span>ЖК «Сердце Столицы» и СЗАО</span>
+                  </div>
+                  <p class="geo-item-sub">Москва · Хорошёво-Мнёвники · 29 объектов</p>
+                </a>
+
+                <a
+                  class="geo-item-link"
+                  target="geo-map-frame"
+                  href="https://www.openstreetmap.org/export/embed.html?bbox=37.5888%2C55.6736%2C37.6888%2C55.7236&amp;layer=mapnik&amp;marker=55.6986%2C37.6388"
+                >
+                  <div class="geo-item-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span>ЖК «ЗИЛАРТ» и ЮАО</span>
+                  </div>
+                  <p class="geo-item-sub">Москва · Даниловский · 41 объект</p>
+                </a>
+
+                <a
+                  class="geo-item-link"
+                  target="geo-map-frame"
+                  href="https://www.openstreetmap.org/export/embed.html?bbox=37.3797%2C55.8720%2C37.4797%2C55.9220&amp;layer=mapnik&amp;marker=55.8970%2C37.4297"
+                >
+                  <div class="geo-item-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span>Химки и Куркино</span>
+                  </div>
+                  <p class="geo-item-sub">Московская область · Север · 27 объектов</p>
+                </a>
+
+                <a
+                  class="geo-item-link"
+                  target="geo-map-frame"
+                  href="https://www.openstreetmap.org/export/embed.html?bbox=37.2139%2C55.6539%2C37.3139%2C55.7039&amp;layer=mapnik&amp;marker=55.6789%2C37.2639"
+                >
+                  <div class="geo-item-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span>Одинцово и Сколково</span>
+                  </div>
+                  <p class="geo-item-sub">Московская область · Запад · 23 объекта</p>
+                </a>
+
+                <a
+                  class="geo-item-link"
+                  target="geo-map-frame"
+                  href="https://www.openstreetmap.org/export/embed.html?bbox=37.6864%2C55.8855%2C37.7864%2C55.9355&amp;layer=mapnik&amp;marker=55.9105%2C37.7364"
+                >
+                  <div class="geo-item-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span>Мытищи и Королёв</span>
+                  </div>
+                  <p class="geo-item-sub">Московская область · Северо-Восток · 19 объектов</p>
+                </a>
+
+                <a
+                  class="geo-item-link"
+                  target="geo-map-frame"
+                  href="https://www.openstreetmap.org/export/embed.html?bbox=37.4406%2C55.5435%2C37.5406%2C55.5935&amp;layer=mapnik&amp;marker=55.5685%2C37.4906"
+                >
+                  <div class="geo-item-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span>Новая Москва и Коммунарка</span>
+                  </div>
+                  <p class="geo-item-sub">ТиНАО · Бутово, Московский · 31 объект</p>
+                </a>
+              </div>
+            </div>
+
+            <!-- Правая колонка: интерактивная карта Leaflet с точками и контуром территории -->
+            <div class="geo-map-frame-wrap">
+              <div class="geo-map-toolbar" role="toolbar" aria-label="Инструменты карты географии работы">
+                <div class="geo-toolbar-group">
+                  <button
+                    type="button"
+                    class="geo-tool-btn is-active"
+                    data-geo-mode="view"
+                    aria-pressed="true"
+                  >
+                    Обзор карты
+                  </button>
+                  <button
+                    type="button"
+                    class="geo-tool-btn"
+                    data-geo-mode="point"
+                    aria-pressed="false"
+                  >
+                    + Ставить точки
+                  </button>
+                  <button
+                    type="button"
+                    class="geo-tool-btn"
+                    data-geo-mode="draw"
+                    aria-pressed="false"
+                  >
+                    ✎ Обвести территорию
+                  </button>
+                </div>
+
+                <div class="geo-toolbar-group">
+                  <button
+                    type="button"
+                    id="geo-finish-draw-btn"
+                    class="geo-action-btn geo-action-btn--accent"
+                    hidden
+                  >
+                    Замкнуть контур
+                  </button>
+                  <button
+                    type="button"
+                    id="geo-undo-btn"
+                    class="geo-action-btn"
+                    hidden
+                  >
+                    Шаг назад
+                  </button>
+                  <button
+                    type="button"
+                    id="geo-clear-territory-btn"
+                    class="geo-action-btn geo-action-btn--danger"
+                    hidden
+                  >
+                    Сбросить контур
+                  </button>
+                  <button
+                    type="button"
+                    id="geo-clear-points-btn"
+                    class="geo-action-btn geo-action-btn--danger"
+                    hidden
+                  >
+                    Удалить мои точки
+                  </button>
+                </div>
+              </div>
+
+              <div class="geo-map-hint">
+                <span id="geo-mode-hint">
+                  Нажмите на район слева для перехода или переключите режим для добавления точек и контура.
+                </span>
+                <span id="geo-territory-badge" class="tabular geo-territory-badge">
+                  Контур: не задан
+                </span>
+              </div>
+
+              <div
+                id="geo-interactive-map"
+                class="geo-map-canvas"
+                role="region"
+                aria-label="Интерактивная карта географии работ"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================
+         8. FOOTER (Подвал сайта)
+         ================================================================ -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <a href="#hero" class="brand-lockup footer-brand">
+              <svg class="brand-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="2" y="5" width="24" height="2.5" rx="1.25" fill="currentColor" />
+                <path d="M5 11.5H23" stroke="#5EC2A0" stroke-width="2.2" stroke-linecap="round" />
+                <path
+                  d="M3 22.5L9.5 15.5H18.5L25 22.5"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="brand-text">
+                <span class="brand-name">Горизонт</span>
+                <span class="brand-descriptor">Монтаж натяжных потолков</span>
+              </span>
+            </a>
+
+            <div class="footer-contacts">
+              <a href="tel:+79264801920" class="footer-phone-btn tabular">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>+7 (926) 480-19-20</span>
+              </a>
+              <a
+                href="https://wa.me/79264801920"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn footer-social-btn--wa"
+              >
+                <span>WhatsApp</span>
+              </a>
+              <a
+                href="https://t.me/gorizont_potolki"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn footer-social-btn--tg"
+              >
+                <span>Telegram</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-right">
+            <nav class="footer-nav" aria-label="Навигация в подвале">
+              <a href="#works">Работы</a>
+              <a href="#calculator">Калькулятор</a>
+              <a href="#pricing">Ценообразование</a>
+              <a href="#geography">География</a>
+              <a href="#contacts" data-contacts-modal-trigger>Контакты</a>
+            </nav>
+            <p class="footer-hours">
+              Москва и Московская область · Ежедневно с 09:00 до 21:00
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 Горизонт. Все права защищены.</p>
+          <p>Дата запуска: ноябрь 2026</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================================================================
+         МОДАЛЬНОЕ ОКНО «ЗВОНИТЕ» (Десктоп, чистый CSS :target)
+         ================================================================ -->
+    <div id="callback-modal" class="css-modal" role="dialog" aria-modal="true" aria-labelledby="callback-title">
+      <a href="#modal-closed" class="css-modal-backdrop" aria-label="Закрыть окно"></a>
+      <div class="css-modal-card">
+        <a href="#modal-closed" class="css-modal-close" aria-label="Закрыть окно">✕</a>
+        <h3 id="callback-title" style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em;">
+          Свяжитесь со мной напрямую
+        </h3>
+        <p style="margin-top: 6px; font-size: 14px; color: var(--ink-muted);">
+          Позвоните мне или закажите обратный звонок — перезвоню за 5 минут.
+        </p>
+
+        <div class="modal-phone-box">
+          <a href="tel:+79264801920" class="direct-phone tabular" style="margin-top: 0; font-size: 19px;">
+            <span>+7 (926) 480-19-20</span>
+          </a>
+          <div class="modal-messengers">
+            <a href="https://wa.me/79264801920" target="_blank" rel="noopener noreferrer" class="messenger-link-btn messenger-link-btn--wa" style="justify-content: center;">
+              <span>WhatsApp</span>
+            </a>
+            <a href="https://t.me/gorizont_potolki" target="_blank" rel="noopener noreferrer" class="messenger-link-btn messenger-link-btn--tg" style="justify-content: center;">
+              <span>Telegram</span>
+            </a>
+          </div>
+        </div>
+
+        <form
+          id="callback-form"
+          action="{% url 'main:index' %}"
+          method="post"
+          accept-charset="UTF-8"
+          class="modal-form"
+          data-ajax-form
+          data-ajax-url="{% url 'main:submit_contact' %}"
+        >
+                {% csrf_token %}
+          <div
+            id="callback-form-status"
+            class="modal-form-status"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+          <div>
+            <label for="modal-name" class="field-label">Ваше имя</label>
+            <input
+              id="modal-name"
+              name="send_name"
+              type="text"
+              required
+              minlength="2"
+              autocomplete="name"
+              placeholder="Например, Дмитрий"
+              class="field-input"
+            />
+          </div>
+          <div>
+            <label for="modal-phone" class="field-label">Номер телефона</label>
+            <input
+              id="modal-phone"
+              name="send_phone"
+              type="tel"
+              inputmode="tel"
+              required
+              autocomplete="tel"
+              maxlength="18"
+              pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
+              placeholder="+7 (999) 123-45-67"
+              aria-describedby="modal-phone-error"
+              class="field-input tabular"
+            />
+            <span
+              id="modal-phone-error"
+              class="field-error-hint"
+              role="alert"
+              aria-live="polite"
+            ></span>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; height: 46px;">
+            Заказать обратный звонок
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         МОДАЛЬНОЕ ОКНО ВЫБОРА МЕССЕНДЖЕРА (WhatsApp / Telegram)
+         ================================================================ -->
+    <div
+      id="messenger-modal"
+      class="css-modal css-modal--messenger"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="messenger-modal-title"
+      hidden
+    >
+      <div class="css-modal-backdrop" data-messenger-modal-close></div>
+      <div class="css-modal-card css-modal-card--compact">
+        <button
+          type="button"
+          class="css-modal-close"
+          data-messenger-modal-close
+          aria-label="Закрыть окно"
+        >
+          ✕
+        </button>
+        <h3 id="messenger-modal-title" class="messenger-modal-title">
+          Написать мне в мессенджер
+        </h3>
+        <p class="messenger-modal-subtitle">
+          Выберите удобный мессенджер — отвечу лично, без менеджеров и колл-центра.
+        </p>
+
+        <div class="messenger-modal-actions">
+          <a
+            href="https://wa.me/79264801920?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20%D0%BD%D0%B0%D1%82%D1%8F%D0%B6%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D1%82%D0%BE%D0%BB%D0%BA%D0%B0."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="messenger-choice-btn messenger-choice-btn--wa"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.89-9.91 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+
+          <a
+            href="https://t.me/gorizont_potolki"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="messenger-choice-btn messenger-choice-btn--tg"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M21.93 3.47a1.15 1.15 0 0 0-1.18-.2L2.49 10.32a1.12 1.12 0 0 0 .06 2.11l4.46 1.44 1.72 5.38c.15.46.72.64 1.11.35l2.63-2.02 4.62 3.4c.44.32 1.07.09 1.19-.44l3.84-16.1a1.14 1.14 0 0 0-.19-.97ZM9.74 17.56l-.98-3.07 8.43-6.64-6.37 7.64a.6.6 0 0 0-.13.28l-.95 1.79Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span>Telegram</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         МОДАЛЬНОЕ ОКНО «КОНТАКТЫ» (Адрес, увеличиваемая карта, телефон, мессенджеры)
+         ================================================================ -->
+    <div
+      id="contacts-modal"
+      class="css-modal css-modal--contacts"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contacts-modal-title"
+      hidden
+    >
+      <div class="css-modal-backdrop" data-contacts-modal-close></div>
+      <div id="contacts-modal-card" class="css-modal-card css-modal-card--contacts">
+        <button
+          type="button"
+          class="css-modal-close"
+          data-contacts-modal-close
+          aria-label="Закрыть окно"
+        >
+          ✕
+        </button>
+
+        <p class="contacts-modal-kicker">Контакты</p>
+        <h3 id="contacts-modal-title" class="contacts-modal-title">
+          Свяжитесь со мной или приезжайте по адресу
+        </h3>
+
+        <div class="contacts-address-box">
+          <span class="contacts-address-emoji" aria-hidden="true">📍</span>
+          <div>
+            <span class="contacts-address-label">Адрес</span>
+            <p class="contacts-address-value">ул. Сухановская, 1 стр. 1</p>
+          </div>
+        </div>
+
+        <div class="contacts-map-box">
+          <div class="contacts-map-toolbar">
+            <span class="contacts-map-caption">Точка на карте</span>
+            <button
+              type="button"
+              id="contacts-map-expand-btn"
+              class="contacts-map-expand-btn"
+              aria-expanded="false"
+            >
+              🔍 Увеличить карту
+            </button>
+          </div>
+          <div
+            id="contacts-modal-map"
+            class="contacts-modal-map"
+            role="region"
+            aria-label="Карта с адресом: ул. Сухановская, 1 стр. 1"
+          ></div>
+        </div>
+
+        <div class="contacts-links-block">
+          <a href="tel:+79264801920" class="contacts-phone-link tabular">
+            <span aria-hidden="true">📞</span>
+            <span>+7 (926) 480-19-20</span>
+          </a>
+
+          <div class="contacts-messengers-row">
+            <a
+              href="https://wa.me/79264801920?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20%D0%BD%D0%B0%D1%82%D1%8F%D0%B6%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D1%82%D0%BE%D0%BB%D0%BA%D0%B0."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="messenger-choice-btn messenger-choice-btn--wa"
+            >
+              <span aria-hidden="true">💬</span>
+              <span>WhatsApp</span>
+            </a>
+
+            <a
+              href="https://t.me/gorizont_potolki"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="messenger-choice-btn messenger-choice-btn--tg"
+            >
+              <span aria-hidden="true">✈️</span>
+              <span>Telegram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         МОДАЛЬНОЕ ОКНО ВИДА ПОТОЛКА (Фото слева + описание справа)
+         ================================================================ -->
+    <div
+      id="ceiling-type-modal"
+      class="css-modal css-modal--ceiling-type"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ceiling-modal-title"
+      hidden
+    >
+      <div class="css-modal-backdrop" data-ceiling-modal-close></div>
+      <div class="css-modal-card css-modal-card--wide">
+        <button
+          type="button"
+          class="css-modal-close"
+          data-ceiling-modal-close
+          aria-label="Закрыть окно"
+        >
+          ✕
+        </button>
+
+        <div class="ceiling-modal-layout">
+          <div class="ceiling-modal-media">
+            <img
+              id="ceiling-modal-img"
+              src="{% if site_images.ceiling_matte %}{{ site_images.ceiling_matte.image.url }}{% else %}{{ MEDIA_URL }}ceiling_types/ceiling_matte.jpg{% endif %}"
+              alt="Вид натяжного потолка"
+              referrerpolicy="no-referrer"
+              class="ceiling-modal-img"
+            />
+          </div>
+
+          <div class="ceiling-modal-body">
+            <div class="ceiling-modal-content">
+              <p id="ceiling-modal-kicker" class="ceiling-modal-kicker"></p>
+              <h3 id="ceiling-modal-title" class="ceiling-modal-title"></h3>
+              <p id="ceiling-modal-desc" class="ceiling-modal-desc"></p>
+              <ul id="ceiling-modal-specs" class="ceiling-modal-specs"></ul>
+            </div>
+
+            <div class="ceiling-modal-footer">
+              <div>
+                <span class="ceiling-modal-price-label">Ориентир под ключ</span>
+                <p id="ceiling-modal-price" class="ceiling-modal-price tabular"></p>
+              </div>
+              <a href="#callback-modal" class="btn-primary" data-ceiling-modal-cta>
+                Заказать расчёт →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         ПОЛНОЭКРАННЫЕ LIGHTBOX-ОКНА ДЛЯ 5 ПРОЕКТОВ (Чистый CSS :target)
+         ================================================================ -->
+    <div id="lightbox-1" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Проект 1">
+      <a href="#lightbox-closed" class="lightbox-backdrop-close" aria-label="Закрыть просмотр"></a>
+      <div class="lightbox-top">
+        <span class="tabular">1 / 5 · ЖК «Символ», ЮВАО</span>
+        <a href="#lightbox-closed" class="lightbox-icon-btn" aria-label="Закрыть">✕</a>
+      </div>
+      <div class="lightbox-stage">
+        <a href="#lightbox-5" class="lightbox-icon-btn" aria-label="Предыдущее фото">←</a>
+        <img
+          src="{% if site_images.work_shadow_living %}{{ site_images.work_shadow_living.image.url }}{% else %}{{ MEDIA_URL }}works/work_shadow_living.jpg{% endif %}"
+          alt="Гостиная с теневым профилем и магнитным треком"
+          referrerpolicy="no-referrer"
+          class="lightbox-img"
+        />
+        <a href="#lightbox-2" class="lightbox-icon-btn" aria-label="Следующее фото">→</a>
+      </div>
+      <div class="lightbox-bottom">
+        <h4>Гостиная с теневым профилем и магнитным треком</h4>
+        <p>34 м² · Bauf 205 (матовый белый) · Теневой EuroKRAAB · Магнитная трековая система · Срок: 1 день (7 часов)</p>
+      </div>
+    </div>
+
+    <div id="lightbox-2" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Проект 2">
+      <a href="#lightbox-closed" class="lightbox-backdrop-close" aria-label="Закрыть просмотр"></a>
+      <div class="lightbox-top">
+        <span class="tabular">2 / 5 · ЖК «Сердце Столицы», СЗАО</span>
+        <a href="#lightbox-closed" class="lightbox-icon-btn" aria-label="Закрыть">✕</a>
+      </div>
+      <div class="lightbox-stage">
+        <a href="#lightbox-1" class="lightbox-icon-btn" aria-label="Предыдущее фото">←</a>
+        <img
+          src="{% if site_images.work_floating_bedroom %}{{ site_images.work_floating_bedroom.image.url }}{% else %}{{ MEDIA_URL }}works/work_floating_bedroom.jpg{% endif %}"
+          alt="Спальня с парящим контуром и скрытой нишей"
+          referrerpolicy="no-referrer"
+          class="lightbox-img"
+        />
+        <a href="#lightbox-3" class="lightbox-icon-btn" aria-label="Следующее фото">→</a>
+      </div>
+      <div class="lightbox-bottom">
+        <h4>Спальня с парящим контуром и скрытой нишей</h4>
+        <p>21 м² · MSD Premium (матовый) · Парящая подсветка 3000K · Скрытая ниша ПК-15 · Срок: 5 часов</p>
+      </div>
+    </div>
+
+    <div id="lightbox-3" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Проект 3">
+      <a href="#lightbox-closed" class="lightbox-backdrop-close" aria-label="Закрыть просмотр"></a>
+      <div class="lightbox-top">
+        <span class="tabular">3 / 5 · Химки, ЖК «Маяк»</span>
+        <a href="#lightbox-closed" class="lightbox-icon-btn" aria-label="Закрыть">✕</a>
+      </div>
+      <div class="lightbox-stage">
+        <a href="#lightbox-2" class="lightbox-icon-btn" aria-label="Предыдущее фото">←</a>
+        <img
+          src="{% if site_images.work_lightlines_kitchen %}{{ site_images.work_lightlines_kitchen.image.url }}{% else %}{{ MEDIA_URL }}works/work_lightlines_kitchen.jpg{% endif %}"
+          alt="Кухня-столовая со световыми линиями Slott"
+          referrerpolicy="no-referrer"
+          class="lightbox-img"
+        />
+        <a href="#lightbox-4" class="lightbox-icon-btn" aria-label="Следующее фото">→</a>
+      </div>
+      <div class="lightbox-bottom">
+        <h4>Кухня-столовая со световыми линиями Slott</h4>
+        <p>28 м² · Teqtum KM2 · Бесщелевой KRAAB · Световые линии 30 мм + трек · Срок: 1 день (8 часов)</p>
+      </div>
+    </div>
+
+    <div id="lightbox-4" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Проект 4">
+      <a href="#lightbox-closed" class="lightbox-backdrop-close" aria-label="Закрыть просмотр"></a>
+      <div class="lightbox-top">
+        <span class="tabular">4 / 5 · Одинцово, ЖК «Сколковский»</span>
+        <a href="#lightbox-closed" class="lightbox-icon-btn" aria-label="Закрыть">✕</a>
+      </div>
+      <div class="lightbox-stage">
+        <a href="#lightbox-3" class="lightbox-icon-btn" aria-label="Предыдущее фото">←</a>
+        <img
+          src="{% if site_images.work_track_hallway %}{{ site_images.work_track_hallway.image.url }}{% else %}{{ MEDIA_URL }}works/work_track_hallway.jpg{% endif %}"
+          alt="Коридор и прихожая с осевым треком"
+          referrerpolicy="no-referrer"
+          class="lightbox-img"
+        />
+        <a href="#lightbox-5" class="lightbox-icon-btn" aria-label="Следующее фото">→</a>
+      </div>
+      <div class="lightbox-bottom">
+        <h4>Коридор и прихожая с осевым треком</h4>
+        <p>16 м² · MSD Premium (супермат) · Теневой EuroKRAAB · Осевой трек · Срок: 4,5 часа</p>
+      </div>
+    </div>
+
+    <div id="lightbox-5" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Проект 5">
+      <a href="#lightbox-closed" class="lightbox-backdrop-close" aria-label="Закрыть просмотр"></a>
+      <div class="lightbox-top">
+        <span class="tabular">5 / 5 · ЖК «ЗИЛАРТ», ЮАО</span>
+        <a href="#lightbox-closed" class="lightbox-icon-btn" aria-label="Закрыть">✕</a>
+      </div>
+      <div class="lightbox-stage">
+        <a href="#lightbox-4" class="lightbox-icon-btn" aria-label="Предыдущее фото">←</a>
+        <img
+          src="{% if site_images.work_descor_studio %}{{ site_images.work_descor_studio.image.url }}{% else %}{{ MEDIA_URL }}works/work_descor_studio.jpg{% endif %}"
+          alt="Квартира-студия с тканевым полотном Descor"
+          referrerpolicy="no-referrer"
+          class="lightbox-img"
+        />
+        <a href="#lightbox-1" class="lightbox-icon-btn" aria-label="Следующее фото">→</a>
+      </div>
+      <div class="lightbox-bottom">
+        <h4>Квартира-студия с тканевым полотном Descor</h4>
+        <p>42 м² · Тканевый Descor D-Premium · Демпферная система Slott · Электрокарниз · Срок: 1 день (9 часов)</p>
+      </div>
+    </div>
+
+    {% include 'main/success_modal/success_modal.html' %}
+
+    <script defer src="{% static 'main/vendor/leaflet.js' %}"></script>
+    <script defer src="{% static 'main/js/script.js' %}?v=2"></script>
+  </body>
+</html>

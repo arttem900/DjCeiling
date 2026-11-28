@@ -1,0 +1,6 @@
+{
+  "name": "Django Project · main",
+  "description": "Пустой проект на Django с правильной структурой директорий и приложением main.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Заявка отправлена — Горизонт</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!--
+      Превью-страница компонента.
+      Для интеграции в Django перенесите блок <div id="success-modal" ...> в base.html
+      и рендерьте его с классом is-open (или атрибутом data-auto-open="true")
+      при наличии Django messages / флага успешной отправки.
+    -->
+    <main class="demo-canvas">
+      <button type="button" class="demo-trigger-btn" data-open-success-modal>
+        Показать окно «Заявка отправлена»
+      </button>
+    </main>
+
+    <!-- Модальное окно «Заявка отправлена» -->
+    <div
+      id="success-modal"
+      class="success-modal is-open"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="success-modal-title"
+      aria-describedby="success-modal-desc"
+      data-auto-open="true"
+    >
+      <div class="success-modal-backdrop" data-close-success-modal></div>
+
+      <div class="success-modal-card">
+        <button
+          type="button"
+          class="success-modal-close"
+          aria-label="Закрыть окно"
+          data-close-success-modal
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="success-modal-icon" aria-hidden="true">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+          </svg>
+        </div>
+
+        <h2 id="success-modal-title" class="success-modal-title">
+          Заявка отправлена
+        </h2>
+
+        <p id="success-modal-desc" class="success-modal-text">
+          Спасибо за обращение. Перезвоню в течение 5 минут, отвечу на вопросы и
+          согласую удобное время бесплатного замера.
+        </p>
+
+        <p class="success-modal-meta">
+          <span>Ежедневно 09:00–21:00</span>
+          <span aria-hidden="true">·</span>
+          <a href="tel:+79264801920" class="success-modal-phone">+7 (926) 480-19-20</a>
+        </p>
+
+        <button
+          type="button"
+          class="success-modal-btn"
+          data-close-success-modal
+        >
+          Понятно
+        </button>
+      </div>
+    </div>
+
+    <script defer src="./script.js"></script>
+  </body>
+</html>

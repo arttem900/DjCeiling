@@ -25,6 +25,7 @@ import mainMigration0004Py from '/django_project/main/migrations/0004_update_her
 import mainBaseHtml from '/django_project/main/templates/main/base.html?raw';
 import mainSuccessModalHtml from '/django_project/main/templates/main/success_modal/success_modal.html?raw';
 import mainStyleCss from '/django_project/main/static/main/css/style.css?raw';
+import mainFaviconIcoUrl from '/django_project/main/static/main/favicon/favicon.ico?url';
 import mainScriptJs from '/django_project/main/static/main/js/script.js?raw';
 import leafletCss from '/django_project/main/static/main/vendor/leaflet.css?raw';
 import leafletJs from '/django_project/main/static/main/vendor/leaflet.js?raw';
@@ -240,6 +241,17 @@ export const DJANGO_FILES: ProjectFile[] = [
     role: 'Интегрированная таблица стилей «Горизонт» (пути к шрифтам адаптированы под Django static: ../fonts/).',
     group: 'main',
     content: mainStyleCss,
+  },
+  {
+    path: 'main/static/main/favicon/favicon.ico',
+    name: 'favicon.ico',
+    language: 'image',
+    languageLabel: 'ICO',
+    role: 'Фавикон сайта (16×16, 32×32, 48×48) — подключён в base.html и по корневому маршруту /favicon.ico. Замените файл на свой .ico при необходимости.',
+    group: 'main',
+    content: '',
+    imageUrl: mainFaviconIcoUrl,
+    byteSize: 516,
   },
   {
     path: 'main/static/main/js/script.js',
@@ -609,6 +621,8 @@ export const ASCII_PROJECT_TREE = `django_project/
 │   │   └── main/
 │   │       ├── css/
 │   │       │   └── style.css
+│   │       ├── favicon/
+│   │       │   └── favicon.ico
 │   │       ├── js/
 │   │       │   └── script.js
 │   │       └── vendor/

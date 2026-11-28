@@ -940,10 +940,15 @@ summary:focus-visible {
   }
 }
 
+@media (max-width: 770px) {
+  .hero-section {
+    padding: clamp(28px, calc(12.36px + 4.89vw), 50px) 0;
+  }
+}
+
 @media (max-width: 767px) {
   .hero-section {
     min-height: auto;
-    padding: 16px 0 20px;
   }
 
   .hero-grid {
@@ -1043,10 +1048,6 @@ summary:focus-visible {
 }
 
 @media (max-width: 519px) {
-  .hero-section {
-    padding: 12px 0 16px;
-  }
-
   .hero-section .container {
     padding: 0 12px;
   }

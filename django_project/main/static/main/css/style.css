@@ -490,17 +490,30 @@ summary:focus-visible {
   position: relative;
   min-height: calc(100svh - 64px);
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
   overflow: hidden;
   background: var(--canvas);
-  padding: 28px 0 36px;
-  border-bottom: 1px solid var(--border);
+  padding: 28px 0 0;
+}
+
+.hero-section > .container {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-bottom: 24px;
 }
 
 @media (min-width: 1021px) {
   .hero-section {
     min-height: calc(100svh - 72px);
-    padding: 48px 0 64px;
+    padding: 40px 0 0;
+  }
+
+  .hero-section > .container {
+    padding-bottom: 36px;
   }
 }
 
@@ -579,6 +592,7 @@ summary:focus-visible {
 .hero-grid {
   position: relative;
   z-index: 2;
+  width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 48px;
@@ -843,6 +857,82 @@ summary:focus-visible {
   color: rgba(255, 255, 255, 0.85);
 }
 
+/* Изумрудная полоса-фундамент в цвет кнопок внизу главного баннера */
+.hero-bottom-strip {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: var(--accent-cta);
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hero-bottom-strip-list {
+  margin: 0;
+  padding: 11px 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.hero-bottom-strip-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: clamp(11px, 2.9vw, 12.5px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.hero-bottom-strip-item svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-bright);
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .hero-bottom-strip-list {
+    padding: 13px 0;
+    gap: 10px 24px;
+  }
+
+  .hero-bottom-strip-item {
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .hero-bottom-strip-item svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-bottom-strip-list {
+    padding: 15px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .hero-bottom-strip-item {
+    font-size: 13.5px;
+    gap: 9px;
+  }
+
+  .hero-bottom-strip-item svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
 /* ==========================================================================
    2A. АДАПТАЦИЯ БАННЕРА 1020px → 320px:
        текст всегда слева, полное фото мастера справа вровень с текстом
@@ -851,7 +941,11 @@ summary:focus-visible {
 @media (max-width: 1020px) {
   .hero-section {
     min-height: calc(100svh - 64px);
-    padding: 20px 0 24px;
+    padding: 20px 0 0;
+  }
+
+  .hero-section > .container {
+    padding-bottom: 20px;
   }
 
   .hero-grid {
@@ -958,7 +1052,11 @@ summary:focus-visible {
 
 @media (max-width: 770px) {
   .hero-section {
-    padding: clamp(28px, calc(12.36px + 4.89vw), 50px) 0;
+    padding: clamp(28px, calc(12.36px + 4.89vw), 50px) 0 0;
+  }
+
+  .hero-section > .container {
+    padding-bottom: clamp(24px, calc(10px + 4.2vw), 42px);
   }
 }
 
@@ -1071,7 +1169,8 @@ summary:focus-visible {
 
 @media (max-width: 519px) {
   .hero-section .container {
-    padding: 0 12px;
+    padding-left: 12px;
+    padding-right: 12px;
   }
 
   .hero-grid {

@@ -895,7 +895,7 @@ summary:focus-visible {
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* Изумрудная линия внутри нижней зоны баннера с рассеиванием на 40% от краёв */
+/* Изумрудная линия внутри нижней зоны баннера с глубоким рассеиванием от краёв к центру */
 .hero-accent-line {
   position: relative;
   z-index: 2;
@@ -905,8 +905,13 @@ summary:focus-visible {
   background: linear-gradient(
     90deg,
     rgba(31, 111, 84, 0) 0%,
-    var(--accent-cta) 40%,
-    var(--accent-cta) 60%,
+    rgba(31, 111, 84, 0) 10%,
+    rgba(31, 111, 84, 0.25) 28%,
+    rgba(31, 111, 84, 0.72) 42%,
+    var(--accent-cta) 50%,
+    rgba(31, 111, 84, 0.72) 58%,
+    rgba(31, 111, 84, 0.25) 72%,
+    rgba(31, 111, 84, 0) 90%,
     rgba(31, 111, 84, 0) 100%
   );
 }

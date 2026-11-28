@@ -183,7 +183,7 @@ summary:focus-visible {
 }
 
 .section-title {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(1.25rem, calc(0.85rem + 1.8vw), 2.5rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.12;
@@ -488,32 +488,18 @@ summary:focus-visible {
 
 .hero-section {
   position: relative;
-  min-height: calc(100svh - 64px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  background: var(--canvas);
-  padding: 28px 0 0;
-}
-
-.hero-section > .container {
-  position: relative;
-  z-index: 2;
-  flex: 1;
+  min-height: auto;
   display: flex;
   align-items: center;
-  padding-bottom: 24px;
+  overflow: hidden;
+  background: var(--canvas);
+  border-bottom: 3px solid var(--accent-cta);
+  padding: 28px 0;
 }
 
 @media (min-width: 1021px) {
   .hero-section {
-    min-height: calc(100svh - 72px);
-    padding: 40px 0 0;
-  }
-
-  .hero-section > .container {
-    padding-bottom: 36px;
+    padding: 36px 0 32px;
   }
 }
 
@@ -615,7 +601,7 @@ summary:focus-visible {
 }
 
 .hero-title {
-  font-size: clamp(2.25rem, 4.1vw, 3.65rem);
+  font-size: clamp(2.55rem, 4.1vw, 3.65rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.07;
@@ -802,7 +788,7 @@ summary:focus-visible {
 .hero-portrait-card {
   position: relative;
   width: 100%;
-  min-height: 590px;
+  min-height: 490px;
   padding-bottom: 12px;
   display: flex;
   align-items: flex-end;
@@ -819,7 +805,7 @@ summary:focus-visible {
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: 610px;
+  max-height: 510px;
   object-fit: contain;
   object-position: bottom center;
   transform-origin: bottom center;
@@ -857,82 +843,6 @@ summary:focus-visible {
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* Изумрудная полоса-фундамент в цвет кнопок внизу главного баннера */
-.hero-bottom-strip {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  background: var(--accent-cta);
-  color: #ffffff;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.hero-bottom-strip-list {
-  margin: 0;
-  padding: 11px 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 12px;
-}
-
-.hero-bottom-strip-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  font-family: var(--font-display);
-  font-size: clamp(11px, 2.9vw, 12.5px);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: rgba(255, 255, 255, 0.96);
-}
-
-.hero-bottom-strip-item svg {
-  width: 14px;
-  height: 14px;
-  color: var(--accent-bright);
-  flex-shrink: 0;
-}
-
-@media (min-width: 640px) {
-  .hero-bottom-strip-list {
-    padding: 13px 0;
-    gap: 10px 24px;
-  }
-
-  .hero-bottom-strip-item {
-    font-size: 13px;
-    gap: 8px;
-  }
-
-  .hero-bottom-strip-item svg {
-    width: 15px;
-    height: 15px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-bottom-strip-list {
-    padding: 15px 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-
-  .hero-bottom-strip-item {
-    font-size: 13.5px;
-    gap: 9px;
-  }
-
-  .hero-bottom-strip-item svg {
-    width: 16px;
-    height: 16px;
-  }
-}
-
 /* ==========================================================================
    2A. АДАПТАЦИЯ БАННЕРА 1020px → 320px:
        текст всегда слева, полное фото мастера справа вровень с текстом
@@ -940,12 +850,8 @@ summary:focus-visible {
 
 @media (max-width: 1020px) {
   .hero-section {
-    min-height: calc(100svh - 64px);
-    padding: 20px 0 0;
-  }
-
-  .hero-section > .container {
-    padding-bottom: 20px;
+    min-height: auto;
+    padding: 28px 0;
   }
 
   .hero-grid {
@@ -964,7 +870,7 @@ summary:focus-visible {
   }
 
   .hero-title {
-    font-size: clamp(1.65rem, 3.6vw, 2.55rem);
+    font-size: clamp(2.15rem, 4.1vw, 2.65rem);
     line-height: 1.08;
     max-width: 18ch;
   }
@@ -1052,11 +958,7 @@ summary:focus-visible {
 
 @media (max-width: 770px) {
   .hero-section {
-    padding: clamp(28px, calc(12.36px + 4.89vw), 50px) 0 0;
-  }
-
-  .hero-section > .container {
-    padding-bottom: clamp(24px, calc(10px + 4.2vw), 42px);
+    padding: clamp(28px, calc(12.36px + 4.89vw), 50px) 0;
   }
 }
 
@@ -1112,7 +1014,7 @@ summary:focus-visible {
   }
 
   .hero-title {
-    font-size: clamp(1.3rem, 4.3vw, 1.85rem);
+    font-size: clamp(1.8rem, 4.7vw, 2.15rem);
     max-width: none;
   }
 
@@ -1186,7 +1088,7 @@ summary:focus-visible {
   }
 
   .hero-title {
-    font-size: clamp(1.12rem, 5vw, 1.45rem);
+    font-size: clamp(1.5rem, calc(1.1rem + 2.2vw), 1.8rem);
     line-height: 1.08;
   }
 
@@ -1316,6 +1218,10 @@ summary:focus-visible {
   .section-white,
   .section-canvas {
     padding: 112px 0;
+  }
+
+  #ceiling-types.section-canvas {
+    padding-top: 72px;
   }
 }
 
@@ -2242,8 +2148,7 @@ summary:focus-visible {
   }
 
   .calc-root .section-title {
-    font-size: clamp(1.38rem, 6vw, 1.75rem);
-    line-height: 1.18;
+    line-height: 1.16;
   }
 
   .calc-root .section-lead {

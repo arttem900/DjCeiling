@@ -775,6 +775,7 @@ summary:focus-visible {
   position: relative;
   width: 100%;
   min-height: 590px;
+  padding-bottom: 12px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -902,6 +903,7 @@ summary:focus-visible {
   .hero-portrait-card {
     min-height: 0;
     height: auto;
+    padding-bottom: 0;
     align-self: stretch;
     align-items: flex-end;
     overflow: visible;
@@ -909,9 +911,12 @@ summary:focus-visible {
 
   .hero-portrait-img {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 8px;
+    left: 0;
     width: 100%;
-    height: 100%;
+    height: calc(100% - 8px);
     max-width: 100%;
     max-height: none;
     object-fit: contain;
@@ -965,6 +970,11 @@ summary:focus-visible {
     align-self: stretch;
     min-height: 0;
     height: auto;
+  }
+
+  .hero-portrait-img {
+    bottom: 6px;
+    height: calc(100% - 6px);
   }
 
   .hero-metrics {
@@ -1108,6 +1118,11 @@ summary:focus-visible {
   .hero-portrait-card {
     width: calc(100% + 6px);
     margin-right: -6px;
+  }
+
+  .hero-portrait-img {
+    bottom: 4px;
+    height: calc(100% - 4px);
   }
 
   .hero-portrait-caption {

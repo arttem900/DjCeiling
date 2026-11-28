@@ -624,24 +624,65 @@ summary:focus-visible {
 }
 
 .hero-benefits {
+  --benefits-fade-x: 24px;
+  --benefits-fade-y: 14px;
+  position: relative;
+  z-index: 0;
   margin: 24px 0 0;
-  padding: 16px 20px;
+  padding: 16px 24px;
   display: flex;
   flex-wrap: wrap;
   gap: 10px 22px;
   max-width: fit-content;
-  background: var(--canvas);
-  border: 1px solid var(--border);
+  background: transparent;
+  border: none;
   border-radius: var(--radius-lg);
-  transition: border-color 0.15s ease;
   font-size: 14px;
   font-weight: 500;
   color: var(--ink);
   list-style: none;
 }
 
-.hero-benefits:hover {
-  border-color: var(--border-strong);
+.hero-benefits::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--canvas);
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(
+      90deg,
+      transparent 0,
+      #000 var(--benefits-fade-x),
+      #000 calc(100% - var(--benefits-fade-x)),
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0,
+      #000 var(--benefits-fade-y),
+      #000 calc(100% - var(--benefits-fade-y)),
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(
+      90deg,
+      transparent 0,
+      #000 var(--benefits-fade-x),
+      #000 calc(100% - var(--benefits-fade-x)),
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0,
+      #000 var(--benefits-fade-y),
+      #000 calc(100% - var(--benefits-fade-y)),
+      transparent 100%
+    );
+  mask-composite: intersect;
 }
 
 .hero-benefits li {
@@ -842,7 +883,7 @@ summary:focus-visible {
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* Изумрудная линия внутри нижней зоны баннера с рассеиванием на 10% от краёв */
+/* Изумрудная линия внутри нижней зоны баннера с рассеиванием на 40% от краёв */
 .hero-accent-line {
   position: relative;
   z-index: 2;
@@ -852,8 +893,8 @@ summary:focus-visible {
   background: linear-gradient(
     90deg,
     rgba(31, 111, 84, 0) 0%,
-    var(--accent-cta) 10%,
-    var(--accent-cta) 90%,
+    var(--accent-cta) 40%,
+    var(--accent-cta) 60%,
     rgba(31, 111, 84, 0) 100%
   );
 }
@@ -1122,8 +1163,10 @@ summary:focus-visible {
   }
 
   .hero-benefits {
+    --benefits-fade-x: 14px;
+    --benefits-fade-y: 10px;
     margin-top: 12px;
-    padding: 9px 10px;
+    padding: 10px 12px;
     flex-direction: column;
     gap: 6px;
     font-size: clamp(10.5px, 2.85vw, 12px);

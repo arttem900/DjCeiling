@@ -626,22 +626,23 @@ summary:focus-visible {
 
 .hero-benefits {
   margin: 24px 0 0;
-  padding: 14px 18px;
+  padding: 16px 20px;
   display: flex;
   flex-wrap: wrap;
   gap: 10px 22px;
   max-width: fit-content;
-  background: rgba(255, 255, 255, 0.84);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--canvas);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent-cta);
-  border-radius: var(--radius-md);
-  box-shadow: 0 8px 22px rgba(26, 31, 28, 0.05);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.15s ease;
   font-size: 14px;
   font-weight: 500;
   color: var(--ink);
   list-style: none;
+}
+
+.hero-benefits:hover {
+  border-color: var(--border-strong);
 }
 
 .hero-benefits li {
@@ -656,6 +657,7 @@ summary:focus-visible {
   padding: 4px;
   border-radius: 6px;
   background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
   color: var(--accent-text);
   flex-shrink: 0;
 }

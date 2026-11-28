@@ -75,11 +75,25 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 ASGI_APPLICATION = 'config.asgi.application'
 
-# База данных (SQLite по умолчанию для быстрого старта)
+# База данных PostgreSQL (параметры подключения задаются в .env)
+POSTGRES_OPTIONS = {
+    'connect_timeout': int(os.environ.get('POSTGRES_CONNECT_TIMEOUT', '10')),
+}
+POSTGRES_SSLMODE = os.environ.get('POSTGRES_SSLMODE', '').strip()
+if POSTGRES_SSLMODE:
+    POSTGRES_OPTIONS['sslmode'] = POSTGRES_SSLMODE
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.environ.get('POSTGRES_DB', ''),
+        'USER': os.environ.get('POSTGRES_USER', ''),
+        'PASSWORD': os.environ.get('POSTGRES_PASSWORD', ''),
+        'HOST': os.environ.get('POSTGRES_HOST', '127.0.0.1'),
+        'PORT': os.environ.get('POSTGRES_PORT', '5432'),
+        'CONN_MAX_AGE': int(os.environ.get('DB_CONN_MAX_AGE', '60')),
+        'CONN_HEALTH_CHECKS': True,
+        'OPTIONS': POSTGRES_OPTIONS,
     }
 }
 

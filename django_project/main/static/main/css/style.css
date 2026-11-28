@@ -588,7 +588,7 @@ summary:focus-visible {
 .hero-content {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   min-width: 0;
   padding: 8px 0;
 }

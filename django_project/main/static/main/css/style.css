@@ -629,7 +629,7 @@ summary:focus-visible {
   position: relative;
   z-index: 0;
   margin: 24px 0 0;
-  padding: 16px 24px;
+  padding: 16px 24px 16px 0;
   display: flex;
   flex-wrap: wrap;
   gap: 10px 22px;
@@ -646,7 +646,7 @@ summary:focus-visible {
 .hero-benefits::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 calc(-1 * var(--benefits-fade-x));
   z-index: -1;
   background: var(--canvas);
   border-radius: inherit;
@@ -942,8 +942,10 @@ summary:focus-visible {
   }
 
   .hero-benefits {
+    --benefits-fade-x: 16px;
+    --benefits-fade-y: 10px;
     margin-top: 16px;
-    padding: 11px 14px;
+    padding: 11px 16px 11px 0;
     gap: 8px 16px;
     border-radius: var(--radius-sm);
     font-size: 13px;
@@ -1089,8 +1091,10 @@ summary:focus-visible {
   }
 
   .hero-benefits {
+    --benefits-fade-x: 14px;
+    --benefits-fade-y: 10px;
     margin-top: 14px;
-    padding: 10px 12px;
+    padding: 10px 14px 10px 0;
     width: 100%;
     max-width: 100%;
     gap: 6px 12px;
@@ -1163,10 +1167,10 @@ summary:focus-visible {
   }
 
   .hero-benefits {
-    --benefits-fade-x: 14px;
+    --benefits-fade-x: 12px;
     --benefits-fade-y: 10px;
     margin-top: 12px;
-    padding: 10px 12px;
+    padding: 10px 12px 10px 0;
     flex-direction: column;
     gap: 6px;
     font-size: clamp(10.5px, 2.85vw, 12px);

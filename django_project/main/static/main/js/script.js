@@ -322,6 +322,52 @@ function initCallbackModal() {
   };
 }
 
+function initMobileDrawer() {
+  const toggle = document.getElementById('mobile-nav-toggle');
+  const drawer = document.querySelector('.mobile-drawer');
+  const menuBtn = document.querySelector('.mobile-menu-btn');
+
+  if (!(toggle instanceof HTMLInputElement) || !drawer || !menuBtn) {
+    return;
+  }
+
+  // Переключаем меню без фокуса на скрытом checkbox — скролл остаётся строго на месте
+  menuBtn.addEventListener('click', (event) => {
+    event.preventDefault();
+    toggle.checked = !toggle.checked;
+  });
+
+  // Закрытие при клике/тапе за пределами .mobile-drawer (как по крестику)
+  document.addEventListener('click', (event) => {
+    if (!toggle.checked) return;
+
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+
+    const clickedInsideDrawer = drawer.contains(target);
+    const clickedMenuBtn = menuBtn.contains(target) || target === toggle;
+
+    if (!clickedInsideDrawer && !clickedMenuBtn) {
+      toggle.checked = false;
+    }
+  });
+
+  // Закрытие при выборе пункта меню
+  drawer.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      toggle.checked = false;
+    });
+  });
+
+  // Закрытие по клавише Escape
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.checked) {
+      toggle.checked = false;
+    }
+  });
+}
+
+
 /**
  * Плавная анимация параллакса главного баннера #hero при скролле.
  */
@@ -2487,6 +2533,7 @@ function initAjaxContactForms() {
 }
 
 function bootApp() {
+  initMobileDrawer()
   resetModalsOnInitialLoad();
   initCallbackModal();
   initAjaxContactForms();

@@ -18,12 +18,11 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="{% static 'main/favicon/favicon.ico' %}" sizes="any" />
-    <link
-      rel="shortcut icon"
-      href="{% static 'main/favicon/favicon.ico' %}"
-      type="image/x-icon"
-    />
+    
+    <link rel="icon" href="{% static 'main/favicon/favicon.ico' %}?v=2" sizes="any">
+    <link rel="icon" type="image/png" sizes="120x120" href="{% static 'main/favicon/favicon-120x120.png' %}?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'main/favicon/apple-touch-icon.png' %}?v=2">
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,7 +30,22 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="{% static 'main/vendor/leaflet.css' %}" />
-    <link rel="stylesheet" href="{% static 'main/css/style.css' %}?v=22" />
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}?v=23" />
+    
+    <script>// 1. Запрещаем браузеру автоматически возвращать старую позицию скролла при перезагрузке
+      if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+      }
+      
+      // 2. Если в URL есть якорь (#price и т.д.), сразу очищаем его до чистого домена
+      if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      
+      // 3. Возвращаем страницу строго в самый верх
+      window.scrollTo(0, 0);
+      </script>
+
   </head>
   <body>
     <!-- Чекбокс мобильного меню без JavaScript -->
@@ -245,6 +259,10 @@
                 referrerpolicy="no-referrer"
                 class="hero-portrait-img"
               />
+              <div class="hero-portrait-caption">
+                <p class="hero-portrait-name">Алексей Соколов</p>
+                <p class="hero-portrait-role">Частный мастер-технолог · Опыт 11 лет</p>
+              </div>
             </div>
           </div>
         </div>
@@ -2365,6 +2383,6 @@
     {% include 'main/success_modal/success_modal.html' %}
 
     <script defer src="{% static 'main/vendor/leaflet.js' %}"></script>
-    <script defer src="{% static 'main/js/script.js' %}?v=4"></script>
+    <script defer src="{% static 'main/js/script.js' %}?v=5"></script>
   </body>
 </html>

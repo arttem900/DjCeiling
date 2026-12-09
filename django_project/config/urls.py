@@ -12,14 +12,14 @@ from django.views.generic.base import RedirectView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path(
-        'favicon.ico',
-        RedirectView.as_view(
-            url=staticfiles_storage.url('main/favicon/favicon.ico'),
-            permanent=True,
-        ),
-        name='favicon',
-    ),
+    # path(
+    #     'favicon.ico',
+    #     RedirectView.as_view(
+    #         url=staticfiles_storage.url('main/favicon/favicon.ico'),
+    #         permanent=True,
+    #     ),
+    #     name='favicon',
+    # ),
     path('', include('main.urls')),
 ]
 

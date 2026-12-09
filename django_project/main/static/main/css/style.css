@@ -867,6 +867,7 @@ summary:focus-visible {
 
 .hero-portrait-caption {
   position: absolute;
+  z-index: 2;
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);

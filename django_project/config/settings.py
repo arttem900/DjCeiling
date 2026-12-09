@@ -31,6 +31,8 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+CSRF_TRUSTED_ORIGINS = ['[https://horizon-msk.com](https://horizon-msk.com)', '[https://www.horizon-msk.com](https://www.horizon-msk.com)']
+
 # Подключённые приложения
 INSTALLED_APPS = [
     'django.contrib.admin',

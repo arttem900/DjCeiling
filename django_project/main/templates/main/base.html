@@ -30,19 +30,19 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="{% static 'main/vendor/leaflet.css' %}" />
-    <link rel="stylesheet" href="{% static 'main/css/style.css' %}?v=23" />
-    
-    <script>// 1. Запрещаем браузеру автоматически возвращать старую позицию скролла при перезагрузке
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}?v=24" />
+
+    <link rel="canonical" href="https://horizon-msk.com{{ request.path }}">
+
+    <script>
       if ('scrollRestoration' in history) {
           history.scrollRestoration = 'manual';
       }
       
-      // 2. Если в URL есть якорь (#price и т.д.), сразу очищаем его до чистого домена
       if (window.location.hash) {
           history.replaceState(null, '', window.location.pathname + window.location.search);
       }
       
-      // 3. Возвращаем страницу строго в самый верх
       window.scrollTo(0, 0);
       </script>
 

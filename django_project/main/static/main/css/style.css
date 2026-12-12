@@ -70,6 +70,10 @@
   initial-value: 24;
 }
 
+*{
+  -webkit-tap-highlight-color: transparent;
+}
+
 *,
 *::before,
 *::after {
@@ -575,19 +579,38 @@ summary:focus-visible {
 .hero-bg-glow {
   pointer-events: none;
   position: absolute;
-  top: -120px;
-  right: 6%;
+  inset: 0;
+  /* top: -120px;
+  right: 6%; */
   z-index: 1;
-  width: 580px;
-  height: 580px;
+  /* width: 580px;
+  height: 580px; */
   border-radius: 50%;
-  background: radial-gradient(
+  /* background: radial-gradient(
     circle,
+    rgba(31, 111, 84, 0.12) 0%,
+    rgba(31, 111, 84, 0.04) 46%,
+    transparent 72%
+  ); */
+  background: radial-gradient(
+    circle min(290px, 70vw) at 76% 26%,
     rgba(31, 111, 84, 0.12) 0%,
     rgba(31, 111, 84, 0.04) 46%,
     transparent 72%
   );
 }
+/* .hero-bg-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    circle min(290px, 70vw) at 76% 26%,
+    rgba(31, 111, 84, 0.12) 0%,
+    rgba(31, 111, 84, 0.04) 46%,
+    transparent 72%
+  );
+} */
 
 .hero-grid {
   position: relative;

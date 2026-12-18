@@ -5,5 +5,5 @@ Allow: /media/
 
 Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&yclid&gclid&fbclid
 
-Host: https://horizon-msk.com
+Host: https://horizon-msk.com/
 Sitemap: https://horizon-msk.com/sitemap.xml
